@@ -81,7 +81,7 @@ ADR (Architecture Decision Record, yaitu catatan keputusan arsitektur beserta al
 
 | Peran | Nama | Keputusan | Tanggal |
 |---|---|---|---|
-| CEO / PO | Indah Khoerunisa | [Disetujui / Perlu revisi] | 29 November 2026 |
+| CEO / PO | Indah Khoerunisa | [Disetujui | 29 November 2026 |
 | Programmer + Database | Muhamad Maulana Riski | Mengusulkan | 27 November 2026 |
 | Network | Arron Willard Wijaya | Mengusulkan | 27 November 2026|
 | QA | Nasywa Yafi Arsa | Meninjau | 28 November 2026|
