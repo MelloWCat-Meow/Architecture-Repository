@@ -79,6 +79,6 @@ Catatan komisi: halaman Ringkasan admin mengakui pendapatan komisi per sesi pada
 
 | Peran | Nama | Keputusan | Tanggal |
 |---|---|---|---|
-| CEO / PO | Indah Khoerunisa | [Disetujui  | 29 November 2026|
+| CEO / PO | Indah Khoerunisa | Disetujui  | 29 November 2026|
 | Programmer + Database | Muhamad Maulana Riski | Mengusulkan | 28 November 2026 |
 | QA | Nasywa Yafi Arsa | Meninjau | 29 November 2026|
