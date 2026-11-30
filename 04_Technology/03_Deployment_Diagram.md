@@ -2,7 +2,7 @@
 
 Draf deployment diagram menunjukkan penempatan komponen MVP EduLink Tutor pada Railway. Susunannya terdiri atas tiga zona: zona klien, zona Railway (layanan aplikasi dan database), serta zona luar (GitHub dan pembayaran sandbox). EduManage tidak dideploy karena berstatus *Won't have* (diganti data tiruan).
 
-![Draf Deployment Diagram](assets/deployment_railway.png)
+![Draf Deployment Diagram](assets/deployment_diagram.png)
 
 ### Node dan Komponen yang Dideploy
 | Node | Komponen | Keterangan |
