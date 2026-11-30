@@ -3,7 +3,7 @@
 ## 1. Topologi As-Is di Lokasi Mitra
 Lokasi mitra adalah kantor dan bimbel PT EduLink Teknologi Indonesia di Kota Jambi. Kondisi saat ini (As-Is) digambarkan berdasarkan skenario pada laporan: EduManage berjalan di dalam perusahaan, staf mengelola data siswa, tutor, jadwal, dan pembayaran melalui EduManage, sedangkan komunikasi dengan orang tua dan tutor memakai WhatsApp Business atau kedatangan langsung.
 
-![Topologi Jaringan As-Is](assets/topologi_as_is.png)
+![Topologi Jaringan As-Is](assets/topologi_as_is.jpg)
 
 ## 2. Topologi To-Be
 Pada kondisi target (To-Be), EduLink Tutor ditempatkan pada lingkungan cloud (layanan komputasi berbasis internet) yang terpisah dari EduManage. Pemisahan ini dipilih agar lonjakan pengguna pada marketplace tidak mengganggu operasional bimbel yang sudah berjalan. Komunikasi antara cloud dan server EduManage hanya melalui API Gateway (pintu penghubung antar-sistem) dan jalur aman VPN (Virtual Private Network).
