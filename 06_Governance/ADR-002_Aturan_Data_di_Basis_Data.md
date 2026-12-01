@@ -1,6 +1,6 @@
 # ADR-002 Aturan Data Dijaga di Basis Data
 
-> **Status:** Disetujui CEO / PO, [tanggal] &nbsp;|&nbsp; **Tanggal:** P14, Sprint Akhir &nbsp;|&nbsp; **Disusun oleh:** Muhamad Maulana Riski (Programmer + Database) &nbsp;|&nbsp; **Direview oleh:** Indah Khoerunisa (CEO / PO)
+> **Status:** Disetujui CEO / PO, 29 November 2026 &nbsp;|&nbsp; **Tanggal:** P14, Sprint Akhir &nbsp;|&nbsp; **Disusun oleh:** Muhamad Maulana Riski (Programmer + Database) &nbsp;|&nbsp; **Direview oleh:** Indah Khoerunisa (CEO / PO)
 
 ADR ini mencatat keputusan bahwa aturan data yang penting tidak hanya diperiksa oleh aplikasi, tetapi juga dijaga langsung oleh basis data melalui constraint (batasan) dan view laporan. Keputusan ini menjawab job Database pada P14: PK, FK, unique, check, indeks, dan view laporan.
 
