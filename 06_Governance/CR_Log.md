@@ -1,64 +1,155 @@
 # Log Change Request EduLink Tutor
 
-> **Pemilik dokumen:** CEO / Product Owner (Indah Khoerunisa) &nbsp;|&nbsp; **Acuan:** Vision v1.0, surat konfirmasi mitra No. 012/EDULINK-DIR/XI/2026
+> **Pemilik dokumen:** CEO / Product Owner (Indah Khoerunisa) &nbsp;|&nbsp; **Acuan:** Vision v1.0, surat konfirmasi mitra No. 012/EDULINK-DIR/XI/2026, [Change Management](Change_Management.md)
 
 Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru dari mitra setelah lingkup MVP dikonfirmasi. Sesuai Vision v1.0, perubahan lingkup hanya dapat dilakukan atas persetujuan tertulis kedua pihak melalui CEO / PO. Setiap CR melewati empat langkah: **catat**, **analisis dampak**, **putuskan**, dan **komunikasikan**.
 
 ## Daftar isi
 
 1. [Ringkasan CR](#1-ringkasan-cr)
-2. [CR-001 Kartu Kejutan Pasar P14](#2-cr-001-kartu-kejutan-pasar-p14)
-3. [Cara menambah CR baru](#3-cara-menambah-cr-baru)
+2. [CR-001 Kode promo untuk siswa bimbel (Kartu Kejutan Pasar P14)](#2-cr-001-kode-promo-untuk-siswa-bimbel-kartu-kejutan-pasar-p14)
+3. [CR-002 Notifikasi pesanan melalui WhatsApp](#3-cr-002-notifikasi-pesanan-melalui-whatsapp)
+4. [CR-003 Pembayaran tunai langsung ke tutor](#4-cr-003-pembayaran-tunai-langsung-ke-tutor)
+5. [Cara menambah CR baru](#5-cara-menambah-cr-baru)
 
 ---
 
 ## 1. Ringkasan CR
 
-| No | Tanggal | Permintaan singkat | Peminta | Keputusan | Status |
+| No | Diterima | Permintaan singkat | Peminta | Keputusan | Status |
 |:-:|---|---|---|---|---|
-| CR-001 | P14 | [isi singkat Kartu Kejutan] | [pihak mitra] | [Masuk MVP / Ditunda ke roadmap / Ditolak] | [Dibuka / Selesai] |
+| CR-001 | P14 (Kartu Kejutan Pasar) | Kode promo diskon 10% untuk orang tua siswa bimbel yang mencoba les privat pertama kali | Kepala Divisi Pemasaran dan Layanan Pelanggan | Ditunda ke roadmap fase 3 | Selesai (tercatat di roadmap) |
+| CR-002 | P15 | Notifikasi pesanan baru ke tutor melalui WhatsApp | Kepala Divisi Operasional dan Administrasi | Ditunda ke roadmap fase 3 | Selesai (tercatat di roadmap) |
+| CR-003 | P15 | Orang tua boleh membayar tunai langsung kepada tutor | Kepala Divisi Operasional dan Administrasi | Ditolak | Selesai |
 
-## 2. CR-001 Kartu Kejutan Pasar P14
+---
+
+## 2. CR-001 Kode promo untuk siswa bimbel (Kartu Kejutan Pasar P14)
 
 ### 2.1 Catat
 
 | Unsur | Isi |
 |---|---|
-| Permintaan mitra (apa adanya) | [salin isi Kartu Kejutan] |
-| Peminta | [nama atau jabatan pada kartu] |
+| Permintaan mitra (apa adanya) | "Orang tua siswa bimbel kami perlu alasan untuk mencoba les privat. Mohon sediakan kode promo diskon 10% untuk pesanan pertama mereka, dan kodenya bisa kami bagikan saat pembagian rapor." |
+| Peminta | Kepala Divisi Pemasaran dan Layanan Pelanggan |
 | Diterima oleh | Indah Khoerunisa (CEO / PO) |
-| Tanggal | [tanggal P14] |
+| Waktu | Briefing P14 |
 
 ### 2.2 Analisis dampak
 
 | Domain | Dampak | Perkiraan usaha |
 |---|---|---|
-| Bisnis | [proses atau aturan bisnis yang berubah] | [rendah / sedang / tinggi] |
-| Data | [tabel atau kolom baru/berubah] | [rendah / sedang / tinggi] |
-| Aplikasi | [halaman, fitur, atau alur yang berubah] | [rendah / sedang / tinggi] |
-| Teknologi | [hosting, layanan pihak ketiga, keamanan] | [rendah / sedang / tinggi] |
-| Jadwal | [pengaruh ke UAT P15 dan demo P16] | [jumlah hari] |
-| Risiko | [risiko bila diterima dan bila ditolak] | |
+| Bisnis | Harus diputuskan siapa yang menanggung potongan (platform atau tutor) dan apakah komisi 15% dihitung dari harga sebelum atau sesudah diskon | Sedang |
+| Data | Tabel baru `kode_promo` (kode, persentase, kuota, masa berlaku); kolom potongan pada `pesanan` dan `pembayaran`; check constraint persentase 1–100 | Sedang |
+| Aplikasi | Isian kode di halaman pemesanan; validasi kode, kuota, dan pesanan pertama; halaman admin untuk mengelola promo; perhitungan total, komisi, dan pencairan dana berubah | Tinggi |
+| Teknologi | Tidak ada perubahan hosting; webhook pembayaran harus membawa nominal setelah diskon | Rendah |
+| Jadwal | Sekitar 5 hari kerja termasuk pengujian; mengganggu persiapan pengujian pengguna P15 | 5 hari |
+| Risiko | Bila diterima: kesalahan perhitungan pembayaran dan komisi tepat sebelum pengujian. Bila ditolak: peluang promosi ke siswa bimbel tertunda | |
 
 ### 2.3 Keputusan
 
 | Unsur | Isi |
 |---|---|
-| Keputusan | [Masuk MVP / Ditunda ke roadmap / Ditolak] |
-| Alasan | [alasan berdasarkan analisis dampak, lingkup MVP, dan batas fitur Must maksimal 5] |
-| Dampak pada backlog | [user story yang ditambah, diubah, atau digeser] |
+| Keputusan | **Ditunda ke roadmap fase 3**, bersama paket kerja pembayaran (WP6) |
+| Alasan | Promo mengubah perhitungan pembayaran, komisi, dan pencairan dana, yang pada MVP masih berjalan dalam mode demo. Promo lebih aman dibangun setelah payment gateway nyata dan skema komisi disahkan Divisi Keuangan (WP1 fase 2). Batas fitur Must MVP juga sudah penuh. |
+| Dampak pada backlog | User story baru "Sebagai orang tua, saya dapat memakai kode promo pada pesanan pertama" dicatat dengan prioritas Could have pada roadmap fase 3 |
 | Diputuskan oleh | Indah Khoerunisa (CEO / PO) |
 
 ### 2.4 Komunikasi ke mitra
 
 | Unsur | Isi |
 |---|---|
-| Disampaikan kepada | [pihak mitra] |
-| Cara penyampaian | [rapat / surat / pesan] |
-| Tanggapan mitra | [diterima / perlu dibahas ulang] |
+| Disampaikan kepada | Kepala Divisi Pemasaran dan Layanan Pelanggan |
+| Cara penyampaian | Pesan tertulis setelah P14, dilampiri analisis dampak |
+| Tanggapan mitra | Diterima; sementara promosi ke orang tua siswa bimbel dilakukan melalui brosur saat pembagian rapor tanpa potongan harga |
 
-## 3. Cara menambah CR baru
+---
 
-1. Tambahkan satu baris pada tabel ringkasan dengan nomor berikutnya (CR-002, CR-003, dan seterusnya).
+## 3. CR-002 Notifikasi pesanan melalui WhatsApp
+
+### 3.1 Catat
+
+| Unsur | Isi |
+|---|---|
+| Permintaan mitra (apa adanya) | "Tutor jarang membuka email. Pesanan baru sebaiknya dikirim lewat WhatsApp supaya tutor cepat menerima atau menolak." |
+| Peminta | Kepala Divisi Operasional dan Administrasi |
+| Diterima oleh | Indah Khoerunisa (CEO / PO) |
+| Waktu | P15 |
+
+### 3.2 Analisis dampak
+
+| Domain | Dampak | Perkiraan usaha |
+|---|---|---|
+| Bisnis | Perlu akun WhatsApp Business resmi milik mitra dan biaya per pesan | Sedang |
+| Data | Persetujuan tutor menerima pesan WhatsApp; nomor HP tutor harus valid | Rendah |
+| Aplikasi | Kanal notifikasi baru di layanan notifikasi (A10) | Sedang |
+| Teknologi | Integrasi WhatsApp Business API (A2) sebagai layanan pihak ketiga | Sedang |
+| Jadwal | Tidak dapat selesai sebelum feature freeze akhir P15 | Lebih dari 5 hari |
+| Risiko | Bila diterima sekarang: melanggar feature freeze. Bila ditunda: tutor tetap menerima notifikasi di aplikasi dan email | |
+
+### 3.3 Keputusan
+
+| Unsur | Isi |
+|---|---|
+| Keputusan | **Ditunda ke roadmap fase 3** (WP7, layanan notifikasi A10) |
+| Alasan | Sesuai laporan TOGAF, notifikasi WhatsApp memang direncanakan melalui A10 dan A2. Akun WhatsApp Business dan akses uji perlu diajukan mitra lebih dulu. |
+| Dampak pada backlog | Tidak ada perubahan pada MVP; kegiatan 3.3 pada rencana implementasi mencakup notifikasi WhatsApp |
+| Diputuskan oleh | Indah Khoerunisa (CEO / PO) |
+
+### 3.4 Komunikasi ke mitra
+
+| Unsur | Isi |
+|---|---|
+| Disampaikan kepada | Kepala Divisi Operasional dan Administrasi |
+| Cara penyampaian | Disampaikan langsung saat P15 |
+| Tanggapan mitra | Diterima; mitra akan mengajukan akun WhatsApp Business pada fase 2 |
+
+---
+
+## 4. CR-003 Pembayaran tunai langsung ke tutor
+
+### 4.1 Catat
+
+| Unsur | Isi |
+|---|---|
+| Permintaan mitra (apa adanya) | "Sebagian orang tua lebih nyaman membayar tunai. Bisakah tutor menerima uang langsung saat les?" |
+| Peminta | Kepala Divisi Operasional dan Administrasi |
+| Diterima oleh | Indah Khoerunisa (CEO / PO) |
+| Waktu | P15 |
+
+### 4.2 Analisis dampak
+
+| Domain | Dampak | Perkiraan usaha |
+|---|---|---|
+| Bisnis | Komisi platform tidak dapat dipungut otomatis; pendapatan utama model bisnis hilang | Tinggi |
+| Data | Pembayaran tidak tercatat, sehingga laporan transaksi dan rekonsiliasi tidak lengkap | Tinggi |
+| Aplikasi | Perlu alur konfirmasi pembayaran manual oleh tutor | Sedang |
+| Teknologi | Tidak ada | Rendah |
+| Jadwal | Tidak sempat sebelum feature freeze | – |
+| Risiko | Sengketa pembayaran antara orang tua dan tutor tanpa bukti; bertentangan dengan prinsip P3 (konsistensi data) dan P9 (kepatuhan) | |
+
+### 4.3 Keputusan
+
+| Unsur | Isi |
+|---|---|
+| Keputusan | **Ditolak** |
+| Alasan | Pembayaran tunai menghilangkan pencatatan transaksi, komisi, dan perlindungan bagi orang tua. Kebutuhan orang tua yang tidak memakai rekening bank dijawab dengan metode pembayaran gerai ritel melalui payment gateway pada fase 3. |
+| Dampak pada backlog | Tidak ada; pilihan metode pembayaran gerai ritel dicatat sebagai bahan pemilihan payment gateway (WP6) |
+| Diputuskan oleh | Indah Khoerunisa (CEO / PO) |
+
+### 4.4 Komunikasi ke mitra
+
+| Unsur | Isi |
+|---|---|
+| Disampaikan kepada | Kepala Divisi Operasional dan Administrasi |
+| Cara penyampaian | Disampaikan langsung saat P15 beserta alasannya |
+| Tanggapan mitra | Diterima dengan catatan metode pembayaran gerai ritel disediakan pada fase 3 |
+
+---
+
+## 5. Cara menambah CR baru
+
+1. Tambahkan satu baris pada tabel ringkasan dengan nomor berikutnya (CR-004 dan seterusnya).
 2. Salin Bagian 2 dan isi keempat langkahnya.
-3. Bila keputusan mengubah backlog atau desain, perbarui dokumen terkait (user story, ERD, atau ADR) dan cantumkan nomor CR-nya.
+3. Klasifikasikan CR sesuai [Change Management](Change_Management.md#3-klasifikasi-perubahan) agar jalur keputusannya jelas.
+4. Bila keputusan mengubah backlog atau desain, perbarui dokumen terkait (user story, ERD, ADR, atau roadmap) dan cantumkan nomor CR-nya.
