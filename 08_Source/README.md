@@ -11,7 +11,7 @@ Folder ini berisi rujukan kode sumber **EduLink Tutor** beserta dokumentasi tekn
 | Aturan cabang |  main (versi stabil), dev (fitur yang siap diuji bersama), feature/\* (satu cabang per fitur) |  
 | Penggabungan kode |  Melalui pull request ke dev yang ditinjau minimal satu anggota lain |  
 | Cara menjalankan |  Lihat [README repositori aplikasi](https://github.com/MelloWCat-Meow/EduLink#readme "https://github.com/MelloWCat-Meow/EduLink#readme") |  
-| Versi saat ini |  v0.9 Beta; tag v1.0 dan changelog dibuat setelah perbaikan hasil UAT P15 |  
+| Versi saat ini |  v0.9 Beta; tag v1.0 dan changelog dibuat setelah perbaikan hasil SUS|  
   
 ## **Dokumentasi teknis**  
   
