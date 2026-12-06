@@ -15,8 +15,10 @@ Jadwal rinci, langkah migrasi, risiko, dan rencana pemulihan ada pada [Rencana I
 3. [Paket kerja](#3-paket-kerja)
 4. [Rincian setiap fase](#4-rincian-setiap-fase)
 5. [Kriteria penerimaan transition architecture](#5-kriteria-penerimaan-transition-architecture)
-6. [Linimasa](#6-linimasa)
-7. [Penutupan gap](#7-penutupan-gap)
+6. [Milestone](#6-milestone)
+7. [WBS tiga tingkat](#7-wbs-tiga-tingkat)
+8. [Linimasa](#8-linimasa)
+9. [Penutupan gap](#9-penutupan-gap)
 
 ---
 
@@ -100,39 +102,140 @@ Paket kerja mengikuti Tabel 4.3 laporan TOGAF. Kolom terakhir menunjukkan posisi
 | TA4 (fase 3) | Pembayaran, komisi, dan pencairan lolos uji di sandbox; dasbor terpadu berjalan; Production siap dengan backup dan monitoring | Direksi, Divisi Keuangan, Divisi TI |
 | Arsitektur target | UAT lolos; pilot dan peluncuran bertahap berjalan; hasil evaluasi KPI disetujui manajemen | Direksi |
 
-## 6. Linimasa
+## 6. Milestone
+
+Milestone (titik pencapaian) adalah titik pemeriksaan pada roadmap. Setiap milestone punya kriteria yang harus terpenuhi sebelum pekerjaan berikutnya dimulai. Tanggal setelah MVP adalah rencana, dihitung dari Minggu 1 fase 2 pada **1 Februari 2027**.
+
+| Kode | Milestone | Rencana tanggal | Kriteria tercapai | Kode WBS penutup | Disetujui oleh |
+|:-:|---|---|---|:-:|---|
+| M0 | Rilis v1.0 dan Demo Day | 15 Desember 2026 (P16) | Tag v1.0 dan changelog di repositori; demo langsung dari staging; Architecture Repository lengkap | 1.2.3 | Panel dosen dan CEO / PO |
+| M1 | Roadmap disahkan | 29 Januari 2027 | Rancangan arsitektur divalidasi manajemen dan Divisi TI; tim proyek fase 2 ditetapkan | 1.3.2 | Direksi |
+| M2 | TA1: kebijakan dan lingkungan siap | 26 Maret 2027 (Minggu 8) | Kebijakan data, komisi, SOP verifikasi, dan rating disahkan; Development dan Staging terhubung VPN | 2.3.3 | Direksi dan Divisi TI |
+| M3 | TA2: identitas dan integrasi berjalan | 21 Mei 2027 (Minggu 16) | Login SSO dari tiga peran berhasil; sinkronisasi data master dari EduManage berjalan di Staging | 2.6.2 | Direksi dan Divisi TI |
+| M4 | TA3: marketplace terhubung | 16 Juli 2027 (Minggu 24) | Alur T1, T2, T4, T5 berjalan memakai SSO dan API Gateway; video dan notifikasi WhatsApp berfungsi | 3.2.2 | Divisi TI dan Divisi Operasional |
+| M5 | TA4: pembayaran dan pelaporan siap | 3 September 2027 (Minggu 31) | Pembayaran, komisi, pencairan lolos uji sandbox; dasbor berjalan; Production siap dengan backup dan monitoring | 3.3.2 | Direksi, Divisi Keuangan, Divisi TI |
+| M6 | UAT lolos | 17 September 2027 (Minggu 33) | Skenario T1–T6 lolos; tidak ada cacat kritis terbuka; skor SUS minimal 68 | 3.5.3 | Seluruh divisi terkait |
+| M7 | Keputusan go | 1 Oktober 2027 (Minggu 35) | Seluruh pemeriksaan go/no-go terpenuhi; data Production sama dengan EduManage | 3.6.1 | Direksi |
+| M8 | Pilot selesai | 29 Oktober 2027 (Minggu 39) | Pilot internal dan pilot tutor eksternal berjalan tanpa cacat kritis; verifikasi dan pencairan berjalan | 3.6.3 | Divisi Akademik dan Operasional |
+| M9 | Peluncuran publik dimulai | 1 November 2027 (Minggu 40) | Pencarian dan pemesanan dibuka untuk umum di Kota Jambi | 3.6.4 | Manajemen |
+| M10 | Arsitektur target beroperasi | 3 Desember 2027 (Minggu 44) | Evaluasi KPI disetujui; sistem diserahterimakan kepada pengelola operasional | 3.6.6 | Direksi |
+
+Bila sebuah milestone mundur, cadangan waktu Desember 2027 dipakai lebih dulu. Bila cadangan tidak cukup, CEO / PO membawa usulan perubahan jadwal ke Direksi melalui [Change Management](../06_Governance/Change_Management.md).
+
+## 7. WBS tiga tingkat
+
+WBS (*Work Breakdown Structure*, struktur rincian kerja) memecah roadmap menjadi tiga tingkat: **tingkat 1** adalah fase, **tingkat 2** adalah paket kerja, dan **tingkat 3** adalah aktivitas yang dapat ditugaskan dan diperiksa hasilnya. Jadwal rinci setiap aktivitas ada pada [Rencana Implementasi dan Migrasi](04_Rencana_Implementasi_dan_Migrasi.md), memakai kode WBS yang sama.
+
+```mermaid
+flowchart TD
+    R[EduLink Tutor<br/>Arsitektur target] --> F1[1 MVP v1.0]
+    R --> F2[2 Fase 2<br/>Tata kelola, identitas, integrasi]
+    R --> F3[3 Fase 3<br/>Transaksi nyata, pelaporan, peluncuran]
+    F1 --> A11[1.1 Penyelesaian MVP]
+    F1 --> A12[1.2 Rilis dan Demo Day]
+    F1 --> A13[1.3 Validasi dan pengesahan roadmap]
+    F2 --> B21[2.1 Persiapan proyek]
+    F2 --> B22[2.2 Kebijakan dan tata kelola WP1]
+    F2 --> B23[2.3 Development, Staging, VPN WP2]
+    F2 --> B24[2.4 Identity Provider dan SSO WP3]
+    F2 --> B25[2.5 API Gateway dan adapter WP4]
+    F2 --> B26[2.6 Persiapan data dan penerimaan TA2]
+    F3 --> C31[3.1 Penyesuaian marketplace WP5]
+    F3 --> C32[3.2 Layanan pendukung WP7]
+    F3 --> C33[3.3 Pembayaran WP6]
+    F3 --> C34[3.4 Pelaporan dan Production WP8]
+    F3 --> C35[3.5 Pengujian dan pelatihan WP9]
+    F3 --> C36[3.6 Migrasi, pilot, peluncuran WP9]
+```
+
+| Tingkat 1 (fase) | Tingkat 2 (paket kerja) | Tingkat 3 (aktivitas) | Hasil yang diperiksa | Milestone |
+|---|---|---|---|:-:|
+| **1 MVP v1.0** | 1.1 Penyelesaian MVP | 1.1.1 Menyelesaikan fitur Must dan memberlakukan feature freeze | Fitur Must berjalan di staging | |
+| | | 1.1.2 Menjalankan uji black-box dan uji usability SUS | Lembar uji dan laporan SUS | |
+| | | 1.1.3 Deploy staging, backup harian, dan simulasi pemulihan | Log deploy, laporan simulasi pemulihan | |
+| | 1.2 Rilis dan Demo Day | 1.2.1 Menggabungkan `dev` ke `main`, memberi tag v1.0, menulis changelog | Tag v1.0 dan CHANGELOG | |
+| | | 1.2.2 Menyusun panduan pengguna dan checklist kesiapan demo | Panduan pengguna, checklist | |
+| | | 1.2.3 Presentasi dan demo langsung pada Demo Day | Lembar nilai P16 | M0 |
+| | 1.3 Validasi dan pengesahan roadmap | 1.3.1 Memvalidasi rancangan arsitektur bersama manajemen dan Divisi TI | Catatan validasi | |
+| | | 1.3.2 Mengesahkan roadmap dan menetapkan tim proyek fase 2 | Roadmap disahkan | M1 |
+| **2 Fase 2** | 2.1 Persiapan proyek | 2.1.1 Menetapkan tujuan, lingkup, tim, dan jadwal fase 2 | Piagam fase 2 | |
+| | | 2.1.2 Mengkaji kebutuhan integrasi dan menyusun dokumen kebutuhan | Dokumen kebutuhan | |
+| | 2.2 Kebijakan dan tata kelola (WP1) | 2.2.1 Menyusun data owner, kebijakan privasi, aturan sinkronisasi, SOP verifikasi, skema komisi, kebijakan rating | Draf kebijakan | |
+| | | 2.2.2 Mengesahkan kebijakan oleh manajemen | Kebijakan disahkan | |
+| | 2.3 Development, Staging, VPN (WP2) | 2.3.1 Merancang infrastruktur cloud, keamanan, dan lingkungan | Rancangan infrastruktur | |
+| | | 2.3.2 Menyiapkan lingkungan Development dan Staging di cloud | Lingkungan dapat diakses | |
+| | | 2.3.3 Mengonfigurasi VPN cloud ke server EduManage | VPN terhubung | M2 |
+| | 2.4 Identity Provider dan SSO (WP3) | 2.4.1 Membangun Identity Provider dan SSO (OAuth 2.0/OIDC) | Login SSO di Staging | |
+| | 2.5 API Gateway dan adapter (WP4) | 2.5.1 Merancang integrasi EduLink Tutor dengan EduManage | Rancangan integrasi | |
+| | | 2.5.2 Memfinalisasi spesifikasi API (OpenAPI) | Berkas OpenAPI | |
+| | | 2.5.3 Membangun API Gateway | API Gateway di Staging | |
+| | | 2.5.4 Membangun adapter EduManage (MD14) | Adapter di Staging | |
+| | 2.6 Persiapan data dan penerimaan TA2 | 2.6.1 Membersihkan dan menstandarkan data master di EduManage | Data bebas duplikat | |
+| | | 2.6.2 Uji integrasi SSO dan sinkronisasi; penerimaan TA2 | Berita acara TA2 | M3 |
+| **3 Fase 3** | 3.1 Penyesuaian marketplace (WP5) | 3.1.1 Menyesuaikan MVP agar memakai SSO dan API Gateway | Aplikasi memakai SSO dan A7 | |
+| | | 3.1.2 Sinkronisasi awal data anonim ke Staging | Laporan sinkronisasi | |
+| | 3.2 Layanan pendukung (WP7) | 3.2.1 Integrasi video pembelajaran (A11) dan notifikasi WhatsApp (A10) | Video dan notifikasi berfungsi | |
+| | | 3.2.2 Uji fitur dan integrasi alur T1, T2, T4, T5; penerimaan TA3 | Berita acara TA3 | M4 |
+| | 3.3 Pembayaran (WP6) | 3.3.1 Integrasi payment gateway, komisi, dan pencairan dana otomatis | Pembayaran di sandbox | |
+| | | 3.3.2 Uji pembayaran di sandbox; penerimaan TA4 | Berita acara TA4 | M5 |
+| | 3.4 Pelaporan dan Production (WP8) | 3.4.1 Membangun data mart dan dasbor terpadu | Dasbor berjalan | |
+| | | 3.4.2 Menyiapkan Production: server, basis data, jaringan, WAF, TLS | Production siap | |
+| | | 3.4.3 Mengonfigurasi backup, pemulihan, dan monitoring Production | Uji restore Production | |
+| | | 3.4.4 Load Balancer dan penskalaan otomatis (opsional) | Hasil uji performa | |
+| | 3.5 Pengujian dan pelatihan (WP9) | 3.5.1 Uji keamanan dan performa | Laporan uji keamanan | |
+| | | 3.5.2 Menyusun panduan pengguna | Panduan pengguna | |
+| | | 3.5.3 UAT alur T1–T6 oleh divisi mitra | Laporan UAT | M6 |
+| | | 3.5.4 Perbaikan hasil pengujian | Cacat kritis 0 | |
+| | | 3.5.5 Pelatihan admin dan staf | Daftar hadir pelatihan | |
+| | 3.6 Migrasi, pilot, peluncuran (WP9) | 3.6.1 Sinkronisasi final, konfigurasi akhir, keputusan go/no-go | Keputusan go | M7 |
+| | | 3.6.2 Pilot internal | Laporan pilot internal | |
+| | | 3.6.3 Pilot tutor eksternal terbatas | Laporan pilot eksternal | M8 |
+| | | 3.6.4 Peluncuran publik bertahap mulai Kota Jambi | Layanan publik berjalan | M9 |
+| | | 3.6.5 Evaluasi KPI dan perbaikan | Laporan evaluasi | |
+| | | 3.6.6 Serah terima sistem dan penutupan proyek | Berita acara serah terima | M10 |
+
+Rekap: 3 fase (tingkat 1), 15 paket kerja (tingkat 2), dan 43 aktivitas (tingkat 3).
+
+## 8. Linimasa
 
 ```mermaid
 gantt
     title Architecture Roadmap EduLink Tutor
     dateFormat YYYY-MM-DD
     axisFormat %b %Y
-    section MVP
-    Rilis v1.0 dan Demo Day             :done, mvp1, 2026-12-01, 2026-12-15
-    Validasi rancangan dengan manajemen :mvp2, 2027-01-04, 2027-01-29
-    section Fase 2
-    Kebijakan dan tata kelola (WP1)     :f2a, 2027-02-22, 4w
-    Development, Staging, VPN (WP2)     :f2b, 2027-03-01, 4w
-    Persiapan data EduManage            :f2e, 2027-03-22, 4w
-    Identity Provider dan SSO (WP3)     :f2d, 2027-03-29, 5w
-    API Gateway dan adapter (WP4)       :f2c, 2027-03-29, 8w
-    TA2                                 :milestone, ta2, 2027-05-24, 0d
-    section Fase 3
-    Penyesuaian MVP ke SSO dan API      :f3a, 2027-05-31, 6w
-    Video dan notifikasi WhatsApp       :f3b, 2027-06-14, 4w
-    TA3                                 :milestone, ta3, 2027-07-19, 0d
-    Pembayaran dan pencairan (WP6)      :f3c, 2027-07-19, 7w
-    Dasbor dan Production (WP8)         :f3d, 2027-07-19, 6w
-    TA4                                 :milestone, ta4, 2027-09-06, 0d
-    UAT dan perbaikan                   :f3e, 2027-09-06, 3w
-    Pelatihan dan sinkronisasi final    :f3i, 2027-09-20, 2w
-    Pilot internal dan tutor eksternal  :f3j, 2027-10-04, 4w
-    Peluncuran bertahap Kota Jambi      :f3f, 2027-11-01, 2w
-    Evaluasi dan serah terima           :f3g, 2027-11-15, 3w
-    Cadangan waktu                      :f3h, 2027-12-06, 4w
+    section 1 MVP
+    1.1 Penyelesaian MVP                :done, w11, 2026-11-24, 2026-12-08
+    1.2 Rilis dan Demo Day              :w12, 2026-12-09, 2026-12-15
+    M0 Demo Day                         :milestone, m0, 2026-12-15, 0d
+    1.3 Validasi dan pengesahan         :w13, 2027-01-04, 2027-01-29
+    M1 Roadmap disahkan                 :milestone, m1, 2027-01-29, 0d
+    section 2 Fase 2
+    2.1 Persiapan proyek                :w21, 2027-02-01, 4w
+    2.2 Kebijakan dan tata kelola       :w22, 2027-02-22, 4w
+    2.3 Development, Staging, VPN       :w23, 2027-03-01, 4w
+    M2 TA1                              :milestone, m2, 2027-03-26, 0d
+    2.5 API Gateway dan adapter         :w25, 2027-03-15, 10w
+    2.6 Persiapan data dan TA2          :w26, 2027-03-22, 9w
+    2.4 Identity Provider dan SSO       :w24, 2027-03-29, 5w
+    M3 TA2                              :milestone, m3, 2027-05-21, 0d
+    section 3 Fase 3
+    3.1 Penyesuaian marketplace         :w31, 2027-05-31, 6w
+    3.2 Layanan pendukung               :w32, 2027-06-14, 5w
+    M4 TA3                              :milestone, m4, 2027-07-16, 0d
+    3.3 Pembayaran                      :w33, 2027-07-19, 7w
+    3.4 Pelaporan dan Production        :w34, 2027-07-19, 6w
+    M5 TA4                              :milestone, m5, 2027-09-03, 0d
+    3.5 Pengujian dan pelatihan         :w35, 2027-09-06, 4w
+    M6 UAT lolos                        :milestone, m6, 2027-09-17, 0d
+    M7 Keputusan go                     :milestone, m7, 2027-10-01, 0d
+    3.6 Migrasi, pilot, peluncuran      :w36, 2027-09-27, 10w
+    M8 Pilot selesai                    :milestone, m8, 2027-10-29, 0d
+    M9 Peluncuran publik                :milestone, m9, 2027-11-01, 0d
+    M10 Arsitektur target beroperasi    :milestone, m10, 2027-12-03, 0d
+    Cadangan waktu                      :crit, buf, 2027-12-06, 4w
 ```
 
-## 7. Penutupan gap
+## 9. Penutupan gap
 
 | Gap | Area | Status setelah MVP | Ditutup pada |
 |:-:|---|---|---|
