@@ -247,65 +247,15 @@ disebut sebagai hasil UAT.**
 
 ## 6. Tindak lanjut
 
-  -------------------------------------------------------------------------
-  Waktu             Tindakan                   Gap        Penanggung jawab
-  ----------------- ------------------- ----------------- -----------------
-  Sebelum evaluasi  Deploy aplikasi ke      G12, G13      Network
-  SUS P15           staging Railway dan                   
-                    memastikan                            
-                    lingkungan dapat                      
-                    diakses responden                     
-                    serta checklist                       
-                    keamanan dasar                        
-                    terpenuhi                             
-
-  Sebelum evaluasi  Memastikan alur        G1, G2, G5     QA, Programmer +
-  SUS P15           utama dan akun uji                    Database
-                    siap digunakan;                       
-                    memperbaiki kendala                   
-                    fungsional yang                       
-                    ditemukan selama                      
-                    pemeriksaan                           
-                    internal                              
-
-  Saat evaluasi SUS Meminta responden    G1, G2, G5, G10  CEO / PO, SA /
-  P15               mencoba sistem                        UI-UX
-                    menggunakan alur                      
-                    penggunaan yang                       
-                    relevan, kemudian                     
-                    mengisi kuesioner                     
-                    SUS 10 pernyataan                     
-
-  Setelah evaluasi  Menghitung skor      G1, G2, G5, G10  CEO / PO, SA /
-  SUS P15           SUS, merangkum                        UI-UX
-                    hasil,                                
-                    mengidentifikasi                      
-                    aspek penggunaan                      
-                    yang perlu                            
-                    diperbaiki, dan                       
-                    mendokumentasikan                     
-                    keterbatasan                          
-                    evaluasi                              
-
-  P15 (Architecture Memasukkan sisa gap  G3, G8, G9, G11  CEO / PO
-  Roadmap)          ke roadmap fase 2:                    
-                    gateway pembayaran                    
-                    nyata, integrasi                      
-                    EduManage, SSO                        
-
-  P15 (Architecture Memasukkan SOP             G4         CEO / PO bersama
-  Roadmap)          pembelajaran dan                      S3
-                    kunjungan rumah,                      
-                    serta video                           
-                    belajar, ke roadmap                   
-                    fase 3                                
-
-  Fase integrasi    Menetapkan data            G7         CEO / PO bersama
-                    owner lintas sistem                   Divisi TI (S2)
-                    dan aturan                            
-                    sinkronisasi                          
-  -------------------------------------------------------------------------
-
+ | Waktu | Tindakan | Gap | Penanggung Jawab |
+|---|---|---|---|
+| Sebelum SUS P15 | Deploy staging Railway dan cek keamanan dasar serta akses responden | G12, G13 | Network |
+| Sebelum SUS P15 | Siapkan akun uji dan periksa alur utama aplikasi | G1, G2, G5 | QA, Programmer + Database |
+| Saat SUS P15 | Responden mencoba sistem dan mengisi kuesioner SUS (10 pernyataan) | G1, G2, G5, G10 | CEO / PO, SA / UI-UX |
+| Setelah SUS P15 | Hitung skor SUS, analisis hasil, dan catat kebutuhan perbaikan | G1, G2, G5, G10 | CEO / PO, SA / UI-UX |
+| P15 – Roadmap | Rencanakan gateway pembayaran nyata, integrasi EduManage, dan SSO pada fase 2 | G3, G8, G9, G11 | CEO / PO |
+| P15 – Roadmap | Rencanakan SOP pembelajaran, keselamatan kunjungan rumah, dan video belajar pada fase 3 | G4 | CEO / PO, S3 |
+| Fase integrasi | Tetapkan data owner dan aturan sinkronisasi antar sistem | G7 | CEO / PO, Divisi TI (S2) |
 ### Catatan pelaksanaan evaluasi SUS
 
 1.  Responden harus mencoba sistem secara langsung sebelum mengisi
