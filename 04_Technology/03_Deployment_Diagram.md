@@ -1,6 +1,9 @@
 # Draf Deployment Diagram MVP (Network)
 
-Draf deployment diagram menunjukkan penempatan komponen MVP EduLink Tutor pada Railway. Susunannya terdiri atas tiga zona: zona klien, zona Railway (layanan aplikasi dan database), serta zona luar (GitHub dan pembayaran sandbox). EduManage tidak dideploy karena berstatus *Won't have* (diganti data tiruan).
+Draf deployment diagram menunjukkan penempatan komponen MVP EduLink Tutor pada Railway. Susunannya terdiri atas tiga zona: zona klien, zona Railway (layanan aplikasi dan database), serta zona luar (GitHub dan pembayaran sandbox). 
+
+Aplikasi telah berhasil dideploy dan dapat diakses secara publik melalui tautan berikut:
+**URL Staging:** [https://edulink-production-5deb9567.up.railway.app/](https://edulink-production-5deb9567.up.railway.app/)
 
 ![Draf Deployment Diagram](assets/deployment_diagram.png)
 
