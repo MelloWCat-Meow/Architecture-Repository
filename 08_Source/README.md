@@ -29,7 +29,7 @@ Dokumen di atas adalah salinan dari folder docs repositori aplikasi. Versi terba
 |  |  |  
 | - | - |  
 | **Dokumen** |  **Waktu** |  
-| Changelog dan tag v1.0 |  Setelah perbaikan hasil UAT P15 |  
+| Changelog dan tag v1.0 |  Setelah perbaikan hasil SUS|  
 | Manual pengguna per peran (orang tua, tutor, admin) |  Sebelum P16 |  
   
    
