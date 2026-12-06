@@ -93,7 +93,7 @@ Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru 
 |---|---|
 | Keputusan | **Ditunda ke roadmap fase 3** (WP7, layanan notifikasi A10) |
 | Alasan | Sesuai laporan TOGAF, notifikasi WhatsApp memang direncanakan melalui A10 dan A2. Akun WhatsApp Business dan akses uji perlu diajukan mitra lebih dulu. |
-| Dampak pada backlog | Tidak ada perubahan pada MVP; kegiatan 3.3 pada rencana implementasi mencakup notifikasi WhatsApp |
+| Dampak pada backlog | Tidak ada perubahan pada MVP; aktivitas WBS 3.2.1 pada roadmap mencakup notifikasi WhatsApp |
 | Diputuskan oleh | Indah Khoerunisa (CEO / PO) |
 
 ### 3.4 Komunikasi ke mitra
