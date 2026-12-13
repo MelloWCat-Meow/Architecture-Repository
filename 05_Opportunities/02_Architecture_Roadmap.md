@@ -26,7 +26,7 @@ Jadwal rinci, langkah migrasi, risiko, dan rencana pemulihan ada pada [Rencana I
 
 | Fase | Periode | Fokus | Paket kerja | Transition architecture |
 |---|---|---|---|---|
-| **MVP (v1.0)** | Desember 2026 – Januari 2027 | Marketplace inti: registrasi, verifikasi tutor, pencarian, pemesanan, rating, keluhan; pembayaran mode demo | Sebagian WP5, WP7, WP2 | **TA-MVP:** alur T1, T2, T4, dan T5 berjalan di staging Railway tanpa pembayaran nyata |
+| **MVP (v1.0)** | Desember 2026 – Januari 2027 | Marketplace inti: registrasi, verifikasi tutor, pencarian, pemesanan, rating, keluhan; pembayaran simulasi tanpa uang asli; kode promo pesanan pertama (CR-001) | Sebagian WP5, WP7, WP2 | **TA-MVP:** alur T1, T2, T4, dan T5 berjalan di staging Railway tanpa pembayaran nyata |
 | **Fase 2: Tata kelola, identitas, dan integrasi** | Februari – Mei 2027 | Kebijakan data, lingkungan Development/Staging dengan VPN, SSO, API Gateway dan adapter EduManage | WP1, WP2, WP3, WP4 | **TA2:** login SSO dan sinkronisasi data dari EduManage berjalan di Staging |
 | **Fase 3: Transaksi nyata, pelaporan, dan peluncuran** | Juni – Desember 2027 | Penyesuaian MVP ke SSO dan API Gateway, payment gateway, video pembelajaran, notifikasi WhatsApp, dasbor terpadu, Production, UAT, pilot, peluncuran | Sisa WP5 dan WP7, WP6, WP8, WP9 | **TA3, TA4, lalu arsitektur target beroperasi** |
 
@@ -67,7 +67,7 @@ Paket kerja mengikuti Tabel 4.3 laporan TOGAF. Kolom terakhir menunjukkan posisi
 | Unsur | Isi |
 |---|---|
 | Tujuan | Membuktikan alur marketplace inti dan nilai bisnisnya kepada mitra |
-| Lingkup yang selesai | Registrasi dan login per peran, pendaftaran dan verifikasi tutor, profil dan jadwal tutor, pencarian dengan filter, pemesanan dan persetujuan tutor, jadwal ulang, rating dan keluhan, komisi, pembayaran mode demo dengan webhook HMAC |
+| Lingkup yang selesai | Registrasi dan login per peran, pendaftaran dan verifikasi tutor, profil dan jadwal tutor, pencarian dengan filter, pemesanan dan persetujuan tutor, jadwal ulang, rating dan keluhan, komisi, pembayaran simulasi lewat halaman konfirmasi (webhook HMAC tersedia untuk gateway nyata), kode promo pesanan pertama (CR-001), pencairan dana yang dicatat manual oleh admin |
 | Lingkungan | Satu aplikasi Laravel (monolit modular) dan MySQL di Railway; HTTPS; backup harian |
 | Belum termasuk | SSO, integrasi EduManage, payment gateway nyata, pencairan otomatis, video pembelajaran, notifikasi WhatsApp, dasbor terpadu |
 | Keputusan pendukung | [ADR-001](../06_Governance/ADR-001_Tech_Stack.md), [ADR-002](../06_Governance/ADR-002_Aturan_Data_di_Basis_Data.md) |
@@ -241,7 +241,7 @@ gantt
 |:-:|---|---|---|
 | G1 | Pencarian dan pemesanan tutor | Tertutup | MVP |
 | G2 | Registrasi dan verifikasi tutor | Tertutup | MVP; SOP disahkan pada fase 2 |
-| G3 | Pembayaran, komisi, pencairan | Sebagian (mode demo) | Fase 3 |
+| G3 | Pembayaran, komisi, pencairan | Sebagian (pembayaran simulasi, komisi, kode promo, pencairan dicatat manual) | Fase 3 (payment gateway dan pencairan otomatis) |
 | G4 | Pelaksanaan pembelajaran | Sebagian (sesi dan konfirmasi) | Fase 3 (video dan SOP) |
 | G5 | Penilaian mutu tutor | Tertutup | MVP; kebijakan rating disahkan fase 2 |
 | G6 | Pelaporan | Sebagian (view laporan) | Fase 3 |
