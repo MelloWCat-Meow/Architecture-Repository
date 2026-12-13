@@ -18,7 +18,7 @@ Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru 
 
 | No | Diterima | Permintaan singkat | Peminta | Keputusan | Status |
 |:-:|---|---|---|---|---|
-| CR-001 | P14 (Kartu Kejutan Pasar) | Kode promo diskon 10% untuk orang tua siswa bimbel yang mencoba les privat pertama kali | Kepala Divisi Pemasaran dan Layanan Pelanggan | Ditunda ke roadmap fase 3 | Selesai (tercatat di roadmap) |
+| CR-001 | P14 (Kartu Kejutan Pasar) | Kode promo diskon 10% untuk orang tua siswa bimbel yang mencoba les privat pertama kali | Kepala Divisi Pemasaran dan Layanan Pelanggan | Diterima untuk MVP v1.0 (semula ditunda ke fase 3) | Selesai (rilis v1.0, 7 Desember 2026) |
 | CR-002 | P15 | Notifikasi pesanan baru ke tutor melalui WhatsApp | Kepala Divisi Operasional dan Administrasi | Ditunda ke roadmap fase 3 | Selesai (tercatat di roadmap) |
 | CR-003 | P15 | Orang tua boleh membayar tunai langsung kepada tutor | Kepala Divisi Operasional dan Administrasi | Ditolak | Selesai |
 
@@ -40,9 +40,9 @@ Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru 
 | Domain | Dampak | Perkiraan usaha |
 |---|---|---|
 | Bisnis | Harus diputuskan siapa yang menanggung potongan (platform atau tutor) dan apakah komisi 15% dihitung dari harga sebelum atau sesudah diskon | Sedang |
-| Data | Tabel baru `kode_promo` (kode, persentase, kuota, masa berlaku); kolom potongan pada `pesanan` dan `pembayaran`; check constraint persentase 1–100 | Sedang |
+| Data | Tabel baru `kode_promo` (kode, persentase, kuota, masa berlaku); kolom potongan pada `pesanan`; check constraint persentase 1–100 | Sedang |
 | Aplikasi | Isian kode di halaman pemesanan; validasi kode, kuota, dan pesanan pertama; halaman admin untuk mengelola promo; perhitungan total, komisi, dan pencairan dana berubah | Tinggi |
-| Teknologi | Tidak ada perubahan hosting; webhook pembayaran harus membawa nominal setelah diskon | Rendah |
+| Teknologi | Tidak ada perubahan hosting; nominal yang ditagih (halaman konfirmasi pembayaran dan webhook) adalah nominal setelah diskon | Rendah |
 | Jadwal | Sekitar 5 hari kerja termasuk pengujian; mengganggu persiapan pengujian pengguna P15 | 5 hari |
 | Risiko | Bila diterima: kesalahan perhitungan pembayaran dan komisi tepat sebelum pengujian. Bila ditolak: peluang promosi ke siswa bimbel tertunda | |
 
@@ -50,9 +50,13 @@ Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru 
 
 | Unsur | Isi |
 |---|---|
-| Keputusan | **Ditunda ke roadmap fase 3**, bersama paket kerja pembayaran (WP6) |
-| Alasan | Promo mengubah perhitungan pembayaran, komisi, dan pencairan dana, yang pada MVP masih berjalan dalam mode demo. Promo lebih aman dibangun setelah payment gateway nyata dan skema komisi disahkan Divisi Keuangan (WP1 fase 2). Batas fitur Must MVP juga sudah penuh. |
-| Dampak pada backlog | User story baru "Sebagai orang tua, saya dapat memakai kode promo pada pesanan pertama" dicatat dengan prioritas Could have pada roadmap fase 3 |
+| Keputusan awal (P14) | Ditunda ke roadmap fase 3 bersama paket kerja pembayaran (WP6), karena promo mengubah perhitungan pembayaran, komisi, dan pencairan dana yang saat itu belum stabil |
+| Keputusan akhir | **Diterima dan dikerjakan pada MVP v1.0** |
+| Alasan perubahan keputusan | Setelah pembayaran simulasi berjalan stabil di semua lingkungan, risiko perhitungan dapat dibatasi dengan dua aturan: potongan ditanggung platform dan komisi tetap dihitung dari harga sebelum diskon. Dengan aturan itu, bagian tutor dan pencairan dana tidak berubah, sehingga yang terdampak hanya pendapatan platform. |
+| Aturan bisnis yang ditetapkan | Hanya untuk pesanan pertama orang tua dan satu kali per akun; potongan ditanggung platform; komisi dari harga sebelum diskon; pendapatan bersih platform = komisi − potongan; pesanan yang ditolak, batal, atau kedaluwarsa sebelum dibayar tidak menghabiskan kuota; persentase dibatasi 1–99% di formulir admin agar tagihan tidak menjadi Rp0 |
+| Dampak pada backlog | User story "Sebagai orang tua, saya dapat memakai kode promo pada pesanan pertama" naik dari Could have fase 3 ke MVP v1.0 |
+| Implementasi | PR #22 (`2bdc6b5`), dirilis di `main` melalui PR #23 (`874e744`) pada 7 Desember 2026: tabel `kode_promo`, kolom `pesanan.id_promo` dan `pesanan.potongan`, 4 check constraint, 7 route admin Kode promo, potongan promo dan komisi bersih di laporan admin, serta kode contoh `BIMBEL10` |
+| Dokumen yang diperbarui | [ERD dan daftar tabel](../02_Data/README.md), [daftar route](../08_Source/daftar-route.md), [alur program](../08_Source/alur-program.md), [CHANGELOG](../08_Source/CHANGELOG.md), [roadmap](../05_Opportunities/02_Architecture_Roadmap.md) |
 | Diputuskan oleh | Indah Khoerunisa (CEO / PO) |
 
 ### 2.4 Komunikasi ke mitra
@@ -62,6 +66,7 @@ Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru 
 | Disampaikan kepada | Kepala Divisi Pemasaran dan Layanan Pelanggan |
 | Cara penyampaian | Pesan tertulis setelah P14, dilampiri analisis dampak |
 | Tanggapan mitra | Diterima; sementara promosi ke orang tua siswa bimbel dilakukan melalui brosur saat pembagian rapor tanpa potongan harga |
+| Pembaruan | Setelah keputusan akhir, mitra diberi tahu bahwa kode promo tersedia di v1.0 dan kode baru dibuat admin melalui menu Kode promo; kode dapat dibagikan saat pembagian rapor sesuai permintaan awal |
 
 ---
 
