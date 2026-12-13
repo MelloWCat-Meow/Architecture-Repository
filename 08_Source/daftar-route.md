@@ -8,7 +8,7 @@ Dokumentasi seluruh route aplikasi EduLink Tutor (Laravel 13). Isinya disusun da
 
 | Ukuran | Keterangan |
 |---|---|
-| Jumlah route aplikasi | 113 (route `GET` 53, `POST` 41, `PUT` 16, `DELETE` 3) |
+| Jumlah route aplikasi | 121 (route `GET` 55, `POST` 45, `PUT` 17, `DELETE` 4) |
 | Route bawaan framework | `GET /up` (pemeriksaan kesehatan, dipakai Railway pada `healthcheckPath`) |
 | Jenis aplikasi | Aplikasi web server-rendered (Blade). Semua route ada di `routes/web.php`; tidak ada REST API JSON dan tidak ada `routes/api.php`. Respons berupa halaman HTML, pengalihan (redirect), unduhan berkas, atau JSON hanya untuk webhook. |
 | Peran | `ortu` (orang tua), `tutor`, `admin` |
@@ -21,12 +21,12 @@ Jumlah route per kelompok:
 | Halaman publik (tanpa masuk) | 5 |
 | Tamu: masuk, daftar, lupa kata sandi, dan awal pendaftaran tutor | 14 |
 | Semua akun yang sudah masuk | 9 |
-| Orang tua | 21 |
-| Admin (awalan /admin) | 33 |
+| Orang tua | 22 |
+| Admin (awalan /admin) | 40 |
 | Tutor: pendaftaran dan status verifikasi | 8 |
 | Tutor terverifikasi (awalan /area-tutor) | 22 |
 | Layanan simulasi | 1 |
-| **Total** | **113** |
+| **Total** | **121** |
 
 ## Cara membaca tabel
 
@@ -58,9 +58,8 @@ Jumlah route per kelompok:
 | `peran:...` | Hanya akun dengan peran yang disebut (`peran:ortu`, `peran:tutor`, `peran:admin`, `peran:ortu,tutor`); selain itu `403`. |
 | `status-tutor:...` | Hanya tutor dengan status verifikasi tertentu (`terverifikasi`, `draf,perlu_perbaikan`, `menunggu,ditolak`); selain itu dialihkan ke halaman yang sesuai status. |
 | `lepas-penahanan` | Melepas penahanan slot yang sudah lewat batas waktu sebelum halaman membaca pesanan atau jadwal. |
-| `mode-demo` | Route layanan tiruan; menjawab `404` bila `EDULINK_MODE_DEMO` mati. |
 | `throttle:...` | Pembatas laju permintaan (lihat tabel di bawah). |
-| (semua route web) | `PastikanAkunAktif` mengeluarkan akun yang dinonaktifkan admin pada permintaan berikutnya, dan `AuthenticateSession` mengakhiri sesi lama setelah kata sandi diganti. |
+| (semua route web) | `JalankanTugasTerjadwal` menjalankan tugas terjadwal setelah respons dikirim, paling banyak sekali per menit, sebagai cadangan bila scheduler tidak berjalan; `PastikanAkunAktif` mengeluarkan akun yang dinonaktifkan admin pada permintaan berikutnya, dan `AuthenticateSession` mengakhiri sesi lama setelah kata sandi diganti. |
 
 Pembatas laju permintaan (`AppServiceProvider`):
 
@@ -127,20 +126,21 @@ Pembatas laju permintaan (`AppServiceProvider`):
 | D5 | `PUT` | `/anak/{siswa}` | `AnakController::update` | `anak.update` | Orang tua | policy update siswa | Menyimpan perubahan data anak. |
 | D6 | `DELETE` | `/anak/{siswa}` | `AnakController::destroy` | `anak.destroy` | Orang tua | policy delete siswa | Menghapus data anak. |
 | D7 | `GET` | `/tutor/{tutor}/pesan` | `PesanTutorController::create` | `tutor.pesan` | Orang tua | - | Form pesan tutor. |
-| D8 | `POST` | `/tutor/{tutor}/pesan` | `PesanTutorController::store` | `tutor.pesan.store` | Orang tua | - | Memeriksa dan membuat pesanan; slot jadwal ditahan sampai tutor menjawab. |
+| D8 | `POST` | `/tutor/{tutor}/pesan` | `PesanTutorController::store` | `tutor.pesan.store` | Orang tua | - | Memeriksa dan membuat pesanan; kode promo opsional diperiksa ulang di dalam transaksi. Slot jadwal ditahan sampai tutor menjawab. |
 | D9 | `GET` | `/pesanan` | `PesananController::index` | `pesanan.index` | Orang tua | - | Daftar pesanan orang tua di semua status. |
 | D10 | `GET` | `/pesanan/{pesanan}` | `PesananController::show` | `pesanan.show` | Orang tua | policy view pesanan | Detail pesanan: sesi, tautan meeting, pembayaran, ulasan, keluhan. |
 | D11 | `POST` | `/pesanan/{pesanan}/batal` | `PesananController::batal` | `pesanan.batal` | Orang tua | policy update pesanan | Membatalkan pesanan yang belum dibayar. |
-| D12 | `POST` | `/pesanan/{pesanan}/bayar` | `BayarController (invokable)` | `pesanan.bayar` | Orang tua | policy update pesanan | Memulai pembayaran (metode virtual_account, qris, atau e_wallet) lalu mengalihkan ke gateway tiruan. Menjawab 503 bila mode demo mati, karena gateway sungguhan belum tersambung. |
+| D12 | `POST` | `/pesanan/{pesanan}/bayar` | `BayarController (invokable)` | `pesanan.bayar` | Orang tua | policy update pesanan | Memulai pembayaran (metode virtual_account, qris, atau e_wallet): membuat pembayaran berstatus pending lalu mengalihkan ke halaman konfirmasi pembayaran. |
 | D13 | `POST` | `/pesanan/{pesanan}/ulasan` | `UlasanController::store` | `pesanan.ulasan` | Orang tua | policy update pesanan | Memberi rating 1-5 dan komentar setelah pesanan selesai. |
 | D14 | `POST` | `/pesanan/{pesanan}/keluhan` | `KeluhanController::store` | `pesanan.keluhan` | Orang tua | policy update pesanan | Mengajukan keluhan atas pesanan. |
 | D15 | `POST` | `/sesi/{sesi}/konfirmasi` | `KonfirmasiSesiController::konfirmasi` | `sesi.konfirmasi` | Orang tua | - | Mengonfirmasi sesi yang dicatat tutor. |
 | D16 | `POST` | `/sesi/{sesi}/sanggah` | `KonfirmasiSesiController::sanggah` | `sesi.sanggah` | Orang tua | - | Menyanggah sesi dengan alasan; dana bagian tutor ditahan sampai admin memutuskan. |
 | D17 | `GET` | `/pembayaran` | `PembayaranController::index` | `pembayaran.index` | Orang tua | - | Riwayat pembayaran dan pengembalian dana. |
-| D18 | `GET` | `/keluhan` | `KeluhanController::index` | `keluhan.index` | Orang tua | - | Daftar keluhan orang tua. |
-| D19 | `GET` | `/akun` | `AkunController::edit` | `akun.edit` | Orang tua | - | Form akun saya (nama, nomor HP, ganti kata sandi). |
-| D20 | `PUT` | `/akun` | `AkunController::update` | `akun.update` | Orang tua | - | Menyimpan nama dan nomor HP. |
-| D21 | `GET` | `/simulasi/pembayaran/{pembayaran}` | `SimulasiPembayaranController (invokable)` | `simulasi.pembayaran` | Orang tua | hanya mode demo (selain itu 404); policy view pembayaran | Halaman gateway pembayaran tiruan. Hanya aktif pada mode demo, selain itu 404. |
+| D18 | `GET` | `/pembayaran/{pembayaran}/konfirmasi` | `KonfirmasiPembayaranController::show` | `pembayaran.konfirmasi` | Orang tua | policy view pembayaran | Halaman konfirmasi pembayaran simulasi: rincian pesanan (harga normal, potongan promo, total dibayar) dengan tombol Konfirmasi atau Gagalkan. |
+| D19 | `POST` | `/pembayaran/{pembayaran}/konfirmasi` | `KonfirmasiPembayaranController::store` | `pembayaran.konfirmasi.store` | Orang tua | policy view pembayaran | Memproses hasil (berhasil atau gagal) lewat PemrosesPembayaran, aturan yang sama dengan webhook: pembayaran terlambat ditolak dan klik ganda tidak membayar dua kali. |
+| D20 | `GET` | `/keluhan` | `KeluhanController::index` | `keluhan.index` | Orang tua | - | Daftar keluhan orang tua. |
+| D21 | `GET` | `/akun` | `AkunController::edit` | `akun.edit` | Orang tua | - | Form akun saya (nama, nomor HP, ganti kata sandi). |
+| D22 | `PUT` | `/akun` | `AkunController::update` | `akun.update` | Orang tua | - | Menyimpan nama dan nomor HP. |
 
 ## 5. Admin (awalan /admin)
 
@@ -165,20 +165,27 @@ Pembatas laju permintaan (`AppServiceProvider`):
 | E17 | `PUT` | `/admin/ulasan/{ulasan}` | `AdminUlasanController::update` | `admin.ulasan.update` | Admin | - | Moderasi: tampilkan atau sembunyikan ulasan dengan alasan. |
 | E18 | `GET` | `/admin/komisi` | `KomisiController::edit` | `admin.komisi.edit` | Admin | - | Form persentase komisi (tabel pengaturan). |
 | E19 | `PUT` | `/admin/komisi` | `KomisiController::update` | `admin.komisi.update` | Admin | - | Menyimpan persentase komisi (0-50). |
-| E20 | `GET` | `/admin/pencairan` | `PencairanController::index` | `admin.pencairan.index` | Admin | - | Daftar pengajuan pencairan dana tutor. |
-| E21 | `POST` | `/admin/pencairan/{pencairan}/setujui` | `PencairanController::setujui` | `admin.pencairan.setujui` | Admin | - | Menyetujui pencairan. |
-| E22 | `POST` | `/admin/pencairan/{pencairan}/bayar` | `PencairanController::bayar` | `admin.pencairan.bayar` | Admin | - | Menandai pencairan sudah dibayar. |
-| E23 | `GET` | `/admin/pengguna` | `PenggunaController::index` | `admin.pengguna.index` | Admin | - | Daftar akun pengguna. |
-| E24 | `GET` | `/admin/pengguna/{akun}` | `PenggunaController::show` | `admin.pengguna.show` | Admin | - | Detail akun dan riwayat status. |
-| E25 | `POST` | `/admin/pengguna/{akun}/nonaktifkan` | `PenggunaController::nonaktifkan` | `admin.pengguna.nonaktifkan` | Admin | - | Menonaktifkan akun dengan alasan; sesi login akun langsung berakhir. |
-| E26 | `POST` | `/admin/pengguna/{akun}/aktifkan` | `PenggunaController::aktifkan` | `admin.pengguna.aktifkan` | Admin | - | Mengaktifkan kembali akun. |
-| E27 | `GET` | `/admin/tutor` | `TutorAdminController::index` | `admin.tutor.index` | Admin | - | Daftar tutor. |
-| E28 | `GET` | `/admin/tutor/{tutor}` | `TutorAdminController::show` | `admin.tutor.show` | Admin | - | Detail tutor. |
-| E29 | `PUT` | `/admin/tutor/{tutor}/mapel` | `TutorAdminController::mapel` | `admin.tutor.mapel` | Admin | - | Mengubah mata pelajaran yang diampu tutor (dengan alasan). |
-| E30 | `GET` | `/admin/pengembalian` | `PengembalianController::index` | `admin.pengembalian.index` | Admin | - | Daftar pengembalian dana. |
-| E31 | `POST` | `/admin/pengembalian/{pengembalian}/selesai` | `PengembalianController::selesai` | `admin.pengembalian.selesai` | Admin | - | Menandai pengembalian dana sudah diproses. |
-| E32 | `GET` | `/admin/akun` | `AkunAdminController::edit` | `admin.akun.edit` | Admin | - | Form akun admin. |
-| E33 | `PUT` | `/admin/akun` | `AkunAdminController::update` | `admin.akun.update` | Admin | - | Menyimpan akun admin. |
+| E20 | `GET` | `/admin/kode-promo` | `KodePromoController::index` | `admin.promo.index` | Admin | - | Daftar kode promo beserta pemakaian (terpakai/kuota) dan formulir buat kode. |
+| E21 | `POST` | `/admin/kode-promo` | `KodePromoController::store` | `admin.promo.store` | Admin | - | Membuat kode promo baru (langsung aktif). |
+| E22 | `GET` | `/admin/kode-promo/{promo}` | `KodePromoController::edit` | `admin.promo.edit` | Admin | - | Form ubah kode promo. |
+| E23 | `PUT` | `/admin/kode-promo/{promo}` | `KodePromoController::update` | `admin.promo.update` | Admin | - | Menyimpan persentase, kuota, dan masa berlaku; pesanan lama tidak berubah. |
+| E24 | `POST` | `/admin/kode-promo/{promo}/aktifkan` | `KodePromoController::aktifkan` | `admin.promo.aktifkan` | Admin | - | Mengaktifkan kembali kode promo. |
+| E25 | `POST` | `/admin/kode-promo/{promo}/nonaktifkan` | `KodePromoController::nonaktifkan` | `admin.promo.nonaktifkan` | Admin | - | Menonaktifkan kode promo; pesanan yang sudah memakainya tidak berubah. |
+| E26 | `DELETE` | `/admin/kode-promo/{promo}` | `KodePromoController::destroy` | `admin.promo.destroy` | Admin | - | Menghapus kode promo yang belum pernah dipakai; yang sudah dipakai ditolak (cukup dinonaktifkan). |
+| E27 | `GET` | `/admin/pencairan` | `PencairanController::index` | `admin.pencairan.index` | Admin | - | Daftar pengajuan pencairan dana tutor. |
+| E28 | `POST` | `/admin/pencairan/{pencairan}/setujui` | `PencairanController::setujui` | `admin.pencairan.setujui` | Admin | - | Menyetujui pencairan. |
+| E29 | `POST` | `/admin/pencairan/{pencairan}/bayar` | `PencairanController::bayar` | `admin.pencairan.bayar` | Admin | - | Menandai pencairan sudah dibayar. |
+| E30 | `GET` | `/admin/pengguna` | `PenggunaController::index` | `admin.pengguna.index` | Admin | - | Daftar akun pengguna. |
+| E31 | `GET` | `/admin/pengguna/{akun}` | `PenggunaController::show` | `admin.pengguna.show` | Admin | - | Detail akun dan riwayat status. |
+| E32 | `POST` | `/admin/pengguna/{akun}/nonaktifkan` | `PenggunaController::nonaktifkan` | `admin.pengguna.nonaktifkan` | Admin | - | Menonaktifkan akun dengan alasan; sesi login akun langsung berakhir. |
+| E33 | `POST` | `/admin/pengguna/{akun}/aktifkan` | `PenggunaController::aktifkan` | `admin.pengguna.aktifkan` | Admin | - | Mengaktifkan kembali akun. |
+| E34 | `GET` | `/admin/tutor` | `TutorAdminController::index` | `admin.tutor.index` | Admin | - | Daftar tutor. |
+| E35 | `GET` | `/admin/tutor/{tutor}` | `TutorAdminController::show` | `admin.tutor.show` | Admin | - | Detail tutor. |
+| E36 | `PUT` | `/admin/tutor/{tutor}/mapel` | `TutorAdminController::mapel` | `admin.tutor.mapel` | Admin | - | Mengubah mata pelajaran yang diampu tutor (dengan alasan). |
+| E37 | `GET` | `/admin/pengembalian` | `PengembalianController::index` | `admin.pengembalian.index` | Admin | - | Daftar pengembalian dana. |
+| E38 | `POST` | `/admin/pengembalian/{pengembalian}/selesai` | `PengembalianController::selesai` | `admin.pengembalian.selesai` | Admin | - | Menandai pengembalian dana sudah diproses. |
+| E39 | `GET` | `/admin/akun` | `AkunAdminController::edit` | `admin.akun.edit` | Admin | - | Form akun admin. |
+| E40 | `PUT` | `/admin/akun` | `AkunAdminController::update` | `admin.akun.update` | Admin | - | Menyimpan akun admin. |
 
 ## 6. Tutor: pendaftaran dan status verifikasi
 
@@ -224,7 +231,7 @@ Pembatas laju permintaan (`AppServiceProvider`):
 
 | No | Metode | URL | Controller | Nama route | Akses | Pembatas dan otorisasi | Fungsi |
 |:-:|:-:|---|---|---|---|---|---|
-| H1 | `POST` | `/webhooks/payment` | `WebhookPembayaranController (invokable)` | `webhooks.payment` | Publik | hanya mode demo (selain itu 404) | Webhook gateway tiruan (payment_id, order_id, status, signature HMAC). Hanya mode demo; bebas CSRF, diperiksa dengan tanda tangan. |
+| H1 | `POST` | `/webhooks/payment` | `WebhookPembayaranController (invokable)` | `webhooks.payment` | Publik | - | Webhook gateway (payment_id, order_id, status, signature HMAC). Selalu aktif; bebas CSRF, diperiksa dengan tanda tangan. Halaman konfirmasi pembayaran tidak bergantung padanya. |
 
 ## Masukan utama per endpoint
 
@@ -265,6 +272,10 @@ Aturan validasi dari `app/Http/Requests`. Kesalahan validasi dikembalikan ke for
 | `PUT /admin/komisi` | `persentase` (0 sampai 50, maks 2 desimal) |
 | `PUT /admin/tutor/{tutor}/mapel` | `mapel[]` (min 1, kode ada di `mata_pelajaran`), `alasan` |
 | `GET /admin/laporan/csv`, `GET /admin/laporan/cetak` | Query `periode` (`YYYY-MM`); bila kosong atau salah, memakai bulan ini |
+| `POST /pembayaran/{pembayaran}/konfirmasi` | `hasil` (`berhasil` atau `gagal`) |
+| `POST /tutor/{tutor}/pesan` | Selain isian pesanan: `kode_promo` (opsional, maks 20; huruf kecil dan spasi dirapikan otomatis) |
+| `POST /admin/kode-promo` | `kode` (3 sampai 20, huruf besar dan angka, unik), `persentase` (1 sampai 99, maks 2 desimal), `kuota` (opsional, 1 sampai 1.000.000), `berlaku_dari`, `berlaku_sampai` (`Y-m-d`, tidak sebelum tanggal mulai) |
+| `PUT /admin/kode-promo/{promo}` | Sama seperti di atas, tanpa `kode` (kode tidak dapat diubah) |
 | `POST /webhooks/payment` | `payment_id` (maks 10), `order_id` (maks 15), `status` (`berhasil` atau `gagal`), `signature` (HMAC) |
 
 ## Respons dan kode status
@@ -274,22 +285,35 @@ Aturan validasi dari `app/Http/Requests`. Kesalahan validasi dikembalikan ke for
 | `200` | Halaman, unduhan CSV, atau berkas verifikasi berhasil dikirim. |
 | `302` | Pengalihan setelah form berhasil, setelah validasi gagal (kembali ke form), atau karena akses tidak sesuai (tamu ke `/masuk`, akun masuk ke berandanya). |
 | `403` | Peran salah (`peran:`), policy menolak (bukan pemilik data), atau tutor tanpa data tutor. |
-| `404` | Data tidak ada, tutor belum terverifikasi saat dibuka publik, atau route mode demo saat mode demo mati. |
+| `404` | Data tidak ada, atau tutor belum terverifikasi dengan akun aktif dan profil lengkap saat dibuka publik. |
 | `419` | Token CSRF hilang atau kedaluwarsa. |
-| `503` | `POST /pesanan/{pesanan}/bayar` saat mode demo mati: gateway pembayaran sungguhan belum tersambung. |
+| `503` | Halaman pemeliharaan bawaan aplikasi; tidak dipakai oleh route pembayaran. |
 | `422` | Validasi gagal pada permintaan JSON (`POST /webhooks/payment`). |
 | `429` | Terkena pembatas laju permintaan. |
 
-## Webhook pembayaran tiruan
+## Pembayaran simulasi dan webhook
 
-Gateway pembayaran sungguhan belum tersedia, sehingga alur pembayaran memakai simulator di dalam aplikasi (hanya saat `EDULINK_MODE_DEMO` aktif).
+Gateway pembayaran sungguhan belum tersambung. Pembayaran memakai halaman konfirmasi di dalam aplikasi yang selalu aktif di semua lingkungan, termasuk production di Railway.
 
-1. Orang tua memilih metode di `POST /pesanan/{pesanan}/bayar`; aplikasi membuat baris `pembayaran` berstatus `pending` dan mengalihkan ke `GET /simulasi/pembayaran/{pembayaran}`.
-2. Halaman simulator mengirim hasil (`berhasil` atau `gagal`) ke `POST /webhooks/payment` dengan `payment_id`, `order_id`, `status`, dan `signature`.
-3. Tanda tangan HMAC diperiksa (`TandaTanganWebhook`). Bila cocok dan status `berhasil`, pesanan menjadi `dibayar`, komisi dihitung, dan sesi pembelajaran dibuat; bila `gagal`, orang tua dapat mencoba lagi sebelum batas waktu.
-4. Permintaan yang meminta JSON (`Accept: application/json`) dijawab `{ "payment_id", "order_id", "status" }`; permintaan dari browser dialihkan ke halaman pesanan.
+1. Orang tua memilih metode di `POST /pesanan/{pesanan}/bayar`; aplikasi membuat baris `pembayaran` berstatus `pending` dengan jumlah setelah potongan promo (`total_biaya - potongan`) dan mengalihkan ke `GET /pembayaran/{pembayaran}/konfirmasi`.
+2. Halaman konfirmasi menampilkan rincian dan catatan "Simulasi pembayaran, tidak ada uang asli". Tombol Konfirmasi atau Gagalkan mengirim `POST /pembayaran/{pembayaran}/konfirmasi` dengan `hasil`.
+3. Hasilnya diproses oleh `PemrosesPembayaran::terimaNotifikasi`, layanan yang sama dengan webhook: pembayaran setelah batas waktu ditolak, klik ganda tidak membayar dua kali, hanya pemilik pesanan yang boleh membayar (policy `view pembayaran`, `403` bila bukan), dan komisi dikunci saat pesanan dibayar. Bila berhasil, pesanan menjadi `dibayar`, komisi dicatat, dan sesi pembelajaran dibuat; bila gagal, orang tua dapat mencoba lagi sebelum batas waktu.
+4. `POST /webhooks/payment` tetap tersedia sebagai kontrak untuk gateway sungguhan di masa depan. Tanda tangan HMAC diperiksa (`TandaTanganWebhook`). Permintaan yang meminta JSON dijawab `{ "payment_id", "order_id", "status" }`; permintaan dari browser dialihkan ke halaman pesanan. Alur di halaman konfirmasi tidak bergantung pada route ini.
 
-Route ini dibebaskan dari CSRF (`validateCsrfTokens(except: ['webhooks/*'])`) karena gateway tidak membawa token; keamanannya ada pada tanda tangan HMAC dan pada `mode-demo`.
+Route webhook dibebaskan dari CSRF (`validateCsrfTokens(except: ['webhooks/*'])`) karena gateway tidak membawa token; keamanannya ada pada tanda tangan HMAC.
+
+## Kode promo (CR-001)
+
+Kode promo dikelola admin di `/admin/kode-promo` dan dipakai orang tua pada formulir pemesanan.
+
+| Aturan | Isi |
+|---|---|
+| Hak pakai | Hanya untuk pesanan pertama orang tua; satu akun satu kali |
+| Beban potongan | Ditanggung platform; bagian tutor tidak berubah |
+| Komisi | Dihitung dari harga sebelum diskon (`total_biaya`); pendapatan bersih platform = komisi - potongan |
+| Pemeriksaan | Dilakukan saat pratinjau dan diulang di dalam transaksi pembuatan pesanan (akun dan kode dikunci), agar kuota terakhir tidak terlampaui oleh dua pesanan serentak |
+| Kuota | Dihitung dari pesanan yang masih berjalan (bukan ditolak, dibatalkan, atau kedaluwarsa sebelum dibayar), bukan dari penghitung tersimpan |
+| Perubahan kode | Mengubah atau menonaktifkan kode tidak mengubah pesanan yang sudah memakainya (potongan disimpan di `pesanan.potongan`); kode yang sudah pernah dipakai tidak dapat dihapus |
 
 ## Perintah terjadwal
 
@@ -302,14 +326,17 @@ Dijadwalkan di `routes/console.php`, dijalankan oleh `php artisan schedule:run` 
 | `edulink:jadwal-ulang-kedaluwarsa` | Setiap menit | Menandai kedaluwarsa permintaan jadwal ulang yang tidak dijawab sampai waktu sesi semula. |
 | `edulink:konfirmasi-otomatis` | Setiap jam | Mengonfirmasi otomatis sesi yang tidak dikonfirmasi atau disanggah orang tua dalam 48 jam sejak dicatat. |
 
-Perintah khusus mode demo (tidak dijadwalkan): `edulink:siapkan-demo {--force}` menyiapkan ulang basis data dengan data demo, `edulink:simulasi-tutor {id_pesanan} {terima|tolak}` mensimulasikan jawaban tutor, dan `edulink:simulasi-sesi {id_sesi} {hadir|tidak_hadir}` mensimulasikan pencatatan kehadiran.
+Cadangan bila scheduler tidak berjalan: middleware `JalankanTugasTerjadwal` menjalankan `edulink:jadwal-ulang-kedaluwarsa`, `edulink:konfirmasi-otomatis`, dan `edulink:pengingat-sesi` setelah respons dikirim, paling banyak sekali per menit (`edulink:lepas-penahanan` sudah berjalan sebelum halaman membaca pesanan atau jadwal). Semua tugas aman dijalankan berulang, jadi boleh berjalan bersama `schedule:work`.
+
+Perintah manual (tidak dijadwalkan): `edulink:atur-ulang-data {--force}` menjalankan `migrate:fresh --seed --drop-views` dan **menghapus semua data**; di `APP_ENV=production` perintah ini menolak berjalan tanpa `--force`.
 
 ## Catatan keamanan route
 
 - Semua halaman berdata pribadi berada di grup `auth`; peran dibatasi `peran:`, dan kepemilikan data dibatasi policy (pesanan, anak, pembayaran, dokumen, jadwal, sesi).
 - Berkas verifikasi tutor (KTP, ijazah, sertifikat) disimpan di disk privat dan hanya dapat diunduh lewat `GET /berkas-verifikasi/{dokumen}` oleh pemiliknya dan admin.
 - Kata sandi disimpan sebagai hash bcrypt, nomor rekening tutor disimpan terenkripsi, dan form masuk, daftar, serta atur ulang kata sandi dilindungi pembatas laju permintaan.
-- Route simulasi (`/simulasi/pembayaran/{pembayaran}`, `/webhooks/payment`) menjawab `404` dan tombol bayar menjawab `503` bila mode demo mati. Selama gateway sungguhan belum tersambung, pembayaran hanya bisa dijalankan pada mode demo.
+- Pembayaran simulasi selalu aktif. Keamanannya ada pada policy `view pembayaran` (hanya pemilik), pemeriksaan batas waktu dan idempotensi di `PemrosesPembayaran`, dan tanda tangan HMAC pada webhook.
+- Tautan atur ulang kata sandi dan aktivasi tutor ditampilkan di layar karena belum ada email sungguhan; tautan atur ulang akun admin tidak pernah ditampilkan. Di URL publik, siapa pun yang tahu email orang tua atau tutor dapat mengambil alih akunnya, sehingga ini hanya layak selama datanya fiktif.
 - Perubahan kata sandi mengakhiri sesi lain, dan akun yang dinonaktifkan admin keluar pada permintaan berikutnya.
 
 ## Cara memperbarui dokumen ini

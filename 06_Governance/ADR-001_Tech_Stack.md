@@ -37,7 +37,7 @@ ADR (Architecture Decision Record, yaitu catatan keputusan arsitektur beserta al
 | Tugas terjadwal | Scheduler Laravel (`schedule:work`) untuk pelepasan slot, konfirmasi otomatis, dan pengingat sesi |
 | Email | Mailer `log` pada MVP; diganti SMTP pada tahap produksi |
 | Hosting staging | Railway (aplikasi dan MySQL dalam satu proyek); cadangan demo melalui komputer lokal dan ngrok |
-| Pembayaran | Gateway tiruan dalam mode demo yang mengirim hasil ke `POST /webhooks/payment` dengan tanda tangan HMAC, memakai kontrak yang sama seperti gateway sungguhan |
+| Pembayaran | Pembayaran simulasi lewat halaman konfirmasi di dalam aplikasi, aktif di semua lingkungan (tanpa uang asli); `POST /webhooks/payment` dengan tanda tangan HMAC tetap tersedia sebagai kontrak untuk gateway sungguhan |
 | Repositori | GitHub dengan cabang `main`, `dev`, dan `feature/*`; penggabungan melalui pull request |
 
 ## 3. Alternatif yang dipertimbangkan

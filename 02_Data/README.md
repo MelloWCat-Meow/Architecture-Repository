@@ -17,10 +17,10 @@ Folder ini berisi arsitektur data **EduLink Tutor** (fase **Data Architecture, P
 |  |  |  
 | - | - |  
 | **Ukuran** |  **Jumlah** |  
-| Tabel |  30 (15 dari ERD laporan, 9 tambahan aplikasi, 6 bawaan Laravel) |  
+| Tabel |  31 (15 dari ERD laporan, 10 tambahan aplikasi termasuk kode_promo dari CR-001, 6 bawaan Laravel) |  
 | View laporan |  3 (v_laporan_transaksi_harian, v_rating_tutor, v_tingkat_keberhasilan_pembayaran) |  
-| Check constraint |  8 |  
-| Migration |  27 |  
+| Check constraint |  12 (8 aturan data inti dan 4 aturan kode promo; dipasang di MySQL/MariaDB) |  
+| Migration |  29 |  
   
 Kamus data pada notulensi P13 memuat 12 tabel rancangan MVP. Selama implementasi, tabel berkembang untuk kebutuhan seperti riwayat status pesanan, sesi pembelajaran, jadwal ulang, pengembalian dana, dan pencairan dana. Setiap kolom pada kamus data diberi tanda **ERD** (berasal dari ERD laporan) atau **tambahan** (ditambahkan untuk kebutuhan aplikasi) beserta alasannya.  
 ## **Normalisasi sampai 3NF**  
@@ -66,6 +66,8 @@ Migrasi dijalankan dengan php artisan migrate. Kode lengkapnya ada di folder [da
 | 25 |  2026_11_22_090002_add_konfirmasi_sesi |  Konfirmasi sesi oleh orang tua |  
 | 26 |  2026_11_28_222542_add_check_constraints |  8 check constraint (MySQL/MariaDB) |  
 | 27 |  2026_11_28_222543_create_report_views |  3 view laporan |  
+| 28 |  2026_12_07_090001_create_kode_promo_table |  CR-001: tabel kode_promo, kolom pesanan.id_promo dan pesanan.potongan, 4 check constraint |  
+| 29 |  2026_12_07_090002_add_potongan_to_report_views |  CR-001: kolom total_potongan pada v_laporan_transaksi_harian |  
   
 ## **Cara membangun ulang basis data**  
 bash  

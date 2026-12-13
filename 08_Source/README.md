@@ -11,25 +11,21 @@ Folder ini berisi rujukan kode sumber **EduLink Tutor** beserta dokumentasi tekn
 | Aturan cabang |  main (versi stabil), dev (fitur yang siap diuji bersama), feature/\* (satu cabang per fitur) |  
 | Penggabungan kode |  Melalui pull request ke dev yang ditinjau minimal satu anggota lain |  
 | Cara menjalankan |  Lihat [README repositori aplikasi](https://github.com/MelloWCat-Meow/EduLink#readme "https://github.com/MelloWCat-Meow/EduLink#readme") |  
-| Versi saat ini |  v0.9 Beta; tag v1.0 dan changelog dibuat setelah perbaikan hasil SUS|  
+| Versi saat ini |  v1.0 (branch main, commit 874e744, 7 Desember 2026), termasuk CR-001 kode promo; riwayat perubahan ada di CHANGELOG |
+| Deployment |  Railway, dari branch main (lihat 04_Technology/06_Log_Deploy_Railway.md) |
+| Lingkungan uji QA |  Branch feature/QA-Test, dijalankan lokal dan dibagikan lewat ngrok; tidak digabung ke main |  
   
 ## **Dokumentasi teknis**  
   
 |  |  |  |  
 | - | - | - |  
 | **No** |  **Dokumen** |  **Isi singkat** |  
-| 1 |  Arsitektur aplikasi |  Struktur data, alur status, komponen, dan perbedaannya dengan arsitektur target |  
-| 2 |  Daftar layar |  Seluruh layar aplikasi per peran dan kaitannya dengan prototipe Figma |  
-| 3 |  Status proyek |  Pemetaan modul ke rancangan sistem, hasil pengujian, dan keterbatasan Beta |  
-| 4 |  Daftar route |  113 route aplikasi per peran: metode, URL, controller, middleware, otorisasi, dan fungsi |  
+| 1 |  [Arsitektur aplikasi](arsitektur.md) |  Struktur data, alur status, komponen, dan perbedaannya dengan arsitektur target |  
+| 2 |  [Daftar layar](daftar-layar.md) |  Seluruh layar aplikasi per peran dan kaitannya dengan prototipe Figma |  
+| 3 |  [Status proyek](status-proyek.md) |  Pemetaan modul ke rancangan sistem, hasil pengujian, dan keterbatasan Beta |  
+| 4 |  [Daftar route](daftar-route.md) |  121 route aplikasi per peran: metode, URL, controller, middleware, otorisasi, dan fungsi |
+| 5 |  [Alur program](alur-program.md) |  Alur dari registrasi sampai pesanan selesai, per peran, dengan logika aplikasi di tiap langkah |
+| 6 |  [CHANGELOG](CHANGELOG.md) |  Riwayat versi dan perubahan aplikasi per pull request |  
   
-Dokumen di atas adalah salinan dari folder docs repositori aplikasi. Versi terbaru selalu ada di repositori aplikasi. Kamus data ada di folder 02_Data.  
-## **Akan ditambahkan**  
-  
-|  |  |  
-| - | - |  
-| **Dokumen** |  **Waktu** |  
-| Changelog dan tag v1.0 |  Setelah perbaikan hasil SUS|  
-| Manual pengguna per peran (orang tua, tutor, admin) |  Sebelum P16 |  
-  
-   
+## **Sumber dokumen**  
+Dokumen 1 sampai 3 adalah salinan folder docs repositori aplikasi per commit 874e744. Dokumen 4 sampai 6 disusun dari kode yang sama. Kamus data ada di folder 02_Data.  
