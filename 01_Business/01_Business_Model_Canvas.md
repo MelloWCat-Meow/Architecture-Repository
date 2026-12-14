@@ -127,7 +127,7 @@ flowchart LR
 
 - **Persentase komisi dan biaya layanan belum ditetapkan.** Angka tersebut menjadi bagian skema komisi yang disahkan manajemen pada paket kerja kebijakan dan tata kelola.
 - **Pada MVP**, pembayaran hanya berjalan dalam mode sandbox, perhitungan komisi dan pencairan dana berstatus Could have, dan integrasi EduManage diganti data tiruan.
-- **Hosting MVP** menggunakan Railway paket gratis untuk demo dan UAT. Biaya infrastruktur 12 bulan (TCO) untuk penerapan penuh dibahas di folder `04_Technology`.
+- **Hosting MVP** menggunakan Railway paket gratis untuk demo, black box testing, dan SUS. Biaya infrastruktur 12 bulan (TCO) untuk penerapan penuh dibahas di folder `04_Technology`.
 - BMC ini masih berupa **usulan** dan perlu divalidasi bersama manajemen mitra bersamaan dengan penetapan skema komisi.
 
 ---
