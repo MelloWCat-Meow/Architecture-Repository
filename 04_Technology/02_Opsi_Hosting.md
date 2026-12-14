@@ -1,6 +1,6 @@
 # Dua Opsi Hosting beserta Biaya (Network)
 
-Pada Sprint Akhir, MVP dijalankan di komputer lokal. Karena waktu pengerjaan hanya empat minggu (P13 sampai P16), hosting untuk MVP dibatasi pada kebutuhan demo dan UAT. Tim memilih **Railway**, yaitu layanan PaaS (Platform as a Service) yang dapat mendeploy aplikasi Laravel langsung dari GitHub, menyediakan database, dan memberikan alamat HTTPS secara otomatis. Dua opsi yang dibandingkan adalah dua paket Railway, yaitu Opsi 1 paket Free Trial dan Opsi 2 paket Hobby.
+Pada Sprint Akhir, MVP dijalankan di komputer lokal. Karena waktu pengerjaan hanya empat minggu (P13 sampai P16), hosting untuk MVP dibatasi pada kebutuhan demo dan pengujian (black box testing dan SUS). Tim memilih **Railway**, yaitu layanan PaaS (Platform as a Service) yang dapat mendeploy aplikasi Laravel langsung dari GitHub, menyediakan database, dan memberikan alamat HTTPS secara otomatis. Dua opsi yang dibandingkan adalah dua paket Railway, yaitu Opsi 1 paket Free Trial dan Opsi 2 paket Hobby.
 
 ### Estimasi Pemakaian Sumber Daya per Bulan
 | Komponen | Asumsi Pemakaian | Tarif Railway | Biaya per Bulan (US$) |

@@ -26,4 +26,4 @@ Perbandingan Total Cost of Ownership (TCO) antara Railway dan VPS lokal IDCloudH
 | Cadangan risiko 10% | 920.016 | 1.442.820 |
 | **Total TCO 12 Bulan** | **Rp10.120.176** | **Rp15.871.020** |
 
-**Kesimpulan:** Biaya server hampir sama, tetapi Railway menghemat waktu pengelolaan staf TI, sehingga TCO-nya lebih murah sekitar **Rp5,75 juta**. Railway direkomendasikan untuk staging, UAT, dan production tahun pertama. VPS lokal menjadi cadangan jika mitra mensyaratkan data pribadi disimpan di dalam negeri.
+**Kesimpulan:** Biaya server hampir sama, tetapi Railway menghemat waktu pengelolaan staf TI, sehingga TCO-nya lebih murah sekitar **Rp5,75 juta**. Railway direkomendasikan untuk staging, pengujian, dan production tahun pertama. VPS lokal menjadi cadangan jika mitra mensyaratkan data pribadi disimpan di dalam negeri.
