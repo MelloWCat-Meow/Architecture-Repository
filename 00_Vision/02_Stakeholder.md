@@ -97,22 +97,22 @@ Pemetaan mengacu pada model **Mendelow (1981)**, yang membagi stakeholder ke dal
 
 | Kuadran | Stakeholder | Strategi | Bentuk pelibatan pada Sprint Akhir |
 |---|---|---|---|
-| Manage Closely | S1, S2, S3, S5 | Melibatkan dalam keputusan penting dan meminta persetujuan | Konfirmasi tertulis lingkup MVP dan jadwal UAT; perwakilan S2, S3, dan S5 menjadi penguji UAT pada P15 |
+| Manage Closely | S1, S2, S3, S5 | Melibatkan dalam keputusan penting dan meminta persetujuan | Konfirmasi tertulis lingkup MVP dan jadwal pengujian; hasil black box testing dan SUS dilaporkan pada P15 |
 | Keep Satisfied | S10, S12 | Memenuhi syarat dan ketentuan yang berlaku | Pembayaran hanya mode sandbox; hanya data tiruan, bukan data pribadi asli |
-| Keep Informed | S4, S6, S7, S8, S9 | Menyampaikan perkembangan dan meminta masukan secara berkala | Perwakilan S4 turut menguji UAT; masukan pengguna diambil melalui skenario UAT dan kuesioner SUS |
+| Keep Informed | S4, S6, S7, S8, S9 | Menyampaikan perkembangan dan meminta masukan secara berkala | Masukan pengguna diambil melalui kuesioner SUS setelah black box testing selesai |
 | Monitor | S11 | Memantau dengan upaya minimum | Network memeriksa sisa kredit dan status layanan di dasbor Railway setiap stand-up |
 
 ## 5. Keterlibatan stakeholder pada MVP
 
 | Stakeholder | Muncul di MVP sebagai | Catatan |
 |---|---|---|
-| S1 Direksi / Manajemen | Pemberi persetujuan lingkup dan hasil UAT | Surat konfirmasi mitra No. 012/EDULINK-DIR/XI/2026 |
-| S2, S3, S4, S5 | Penguji UAT pada P15 | Menjalankan skenario UAT dan menilai kriteria penerimaan |
+| S1 Direksi / Manajemen | Pemberi persetujuan lingkup dan hasil pengujian MVP | Surat konfirmasi mitra No. 012/EDULINK-DIR/XI/2026 |
+| S2, S3, S4, S5 | Penguji UAT pada gelombang 3 roadmap | Pada tahap awal (P15) tidak ada UAT; pengujian dilakukan tim dengan black box testing, lalu SUS oleh responden yang mewakili tiga peran |
 | S4 Operasional dan Admin | Peran **admin** di aplikasi | Verifikasi tutor, pemantauan pesanan, keluhan |
 | S7 Orang Tua dan Siswa | Peran **orang tua/siswa** di aplikasi | Pencarian, pemesanan, pembayaran, rating |
 | S8, S9 Tutor | Peran **tutor** di aplikasi | Pendaftaran, profil, jadwal, terima atau tolak pesanan |
 | S10 Penyedia Pembayaran | Pembayaran **sandbox** | Tanpa uang sungguhan |
-| S11 Penyedia Cloud | **Railway** paket gratis | Lingkungan uji daring untuk demo dan UAT |
+| S11 Penyedia Cloud | **Railway** paket gratis | Lingkungan uji daring untuk demo, black box testing, dan SUS |
 | S12 Regulator | Prinsip perlindungan data | Data uji seluruhnya tiruan |
 
 ---
