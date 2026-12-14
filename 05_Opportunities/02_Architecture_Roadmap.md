@@ -252,3 +252,18 @@ gantt
 | G11 | Kontrak API | Sebagian (daftar route) | Fase 2 |
 | G12 | Infrastruktur aplikasi | Sebagian (Railway) | Fase 3 |
 | G13 | Pemisahan lingkungan | Sebagian (lokal dan staging) | Fase 2 dan fase 3 |
+
+---
+
+## 10. Hubungan dengan WBS MPSI dan papan tugas Trello
+
+Tim memakai dua WBS (Work Breakdown Structure, rincian pekerjaan) dengan tujuan berbeda.
+
+| Aspek | WBS MPSI (Trello) | WBS ASP (dokumen ini) |
+|---|---|---|
+| Asal | Mata kuliah Manajemen Proyek Sistem Informasi (MPSI) | Mata kuliah Arsitektur Sistem Perusahaan (ASP), Fase E–F TOGAF |
+| Tujuan | Mengatur pekerjaan tim selama satu bulan Sprint Akhir (P13–P16) | Rencana keberlanjutan setelah MVP selesai |
+| Rentang waktu | 28 hari kerja | Desember 2026 – Desember 2027 (tiga fase) |
+| Tempat | [Papan tugas Trello](https://trello.com/invite/b/6b091e0c4bc94b5be9121c2e/ATTI0203f979f24f77e3618d0247e0a687cbF7823B6B/project-edulink-tutor) | Bagian 7 dokumen ini dan Bab 6.6 laporan akhir |
+
+Dengan pembagian ini, WBS MPSI menjawab "apa yang dikerjakan tim bulan ini", sedangkan WBS ASP menjawab "bagaimana sistem dikembangkan setelah proyek kuliah selesai". Karena itu WBS ASP tidak dimuat di Trello.
