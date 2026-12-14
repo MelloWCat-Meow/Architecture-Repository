@@ -62,12 +62,12 @@ MVP dikerjakan dalam empat minggu (P13 sampai P16) dengan data tiruan dan pembay
 
 ## 6. Tiga KPI
 
-KPI (Key Performance Indicator, ukuran keberhasilan utama) dipilih dari indikator keberhasilan pada Laporan Tugas Akhir. Target di bawah ditetapkan mitra untuk **periode UAT pada P15**. Target operasional setelah peluncuran akan ditetapkan pada fase implementasi.
+KPI (Key Performance Indicator, ukuran keberhasilan utama) dipilih dari indikator keberhasilan pada Laporan Tugas Akhir. Target di bawah ditetapkan mitra untuk **periode pengujian MVP pada P15** (black box testing lalu kuesioner SUS). UAT (User Acceptance Test) oleh mitra tidak dilakukan pada tahap awal ini dan direncanakan pada roadmap gelombang 3. Target operasional setelah peluncuran akan ditetapkan pada fase implementasi.
 
-| No | KPI | Cara mengukur | Target UAT (MVP) |
+| No | KPI | Cara mengukur | Target pengujian MVP |
 |:-:|---|---|---|
 | 1 | Jumlah tutor terverifikasi | Jumlah tutor dengan status verifikasi "valid" pada platform | Minimal **30 tutor** berstatus valid pada data uji |
-| 2 | Jumlah pesanan per bulan | Jumlah pesanan yang berhasil dibuat dan dibayar dalam satu bulan | Minimal **20 pesanan** uji berstatus dibayar selama periode UAT |
+| 2 | Jumlah pesanan per bulan | Jumlah pesanan yang berhasil dibuat dan dibayar dalam satu bulan | Minimal **20 pesanan** uji berstatus dibayar selama periode pengujian MVP |
 | 3 | Persentase pembayaran digital yang berhasil | Pembayaran berstatus "berhasil" dibagi seluruh percobaan pembayaran | Minimal **90%** pada pembayaran sandbox, di luar skenario gagal yang disengaja |
 
 ## 7. Prioritas fitur MoSCoW
