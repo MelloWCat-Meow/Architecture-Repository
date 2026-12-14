@@ -4,7 +4,8 @@ Repositori arsitektur proyek **EduLink Tutor**, marketplace guru les privat PT E
 
 - **Aplikasi (staging):** https://edulink-production-5deb9567.up.railway.app
 - **Repositori aplikasi:** https://github.com/MelloWCat-Meow/EduLink (rilis v1.0, 7 Desember 2026)
-- **Laporan akhir kelompok:** [Google Docs](https://docs.google.com/document/d/1t8Fk-kaKqN-ps9_p74jhU7bV12iisUJEt6I5JqPcRnM/edit?usp=sharing) dan [PDF](09_Pitch/Laporan_Akhir_EduLink_Tutor.pdf)
+- **Laporan akhir kelompok:** [Google Docs](https://docs.google.com/document/d/1g-nEgY8uknWnwH_kd5c0VmGokB5iusjrjwdN9h-20bQ/edit?usp=sharing) dan [PDF](09_Pitch/Laporan_Akhir_EduLink_Tutor.pdf)
+- **Slide presentasi Demo Day:** [Canva](https://canva.link/tj42bl7w5edkd0t)
 - **Papan tugas:** [Trello](https://trello.com/invite/b/6b091e0c4bc94b5be9121c2e/ATTI0203f979f24f77e3618d0247e0a687cbF7823B6B/project-edulink-tutor) (mengikuti WBS mata kuliah MPSI untuk satu bulan Sprint Akhir; rencana keberlanjutan ada di [roadmap](05_Opportunities/02_Architecture_Roadmap.md))
 
 | Folder | Fase TOGAF | Isi utama | Penanggung jawab |
