@@ -20,7 +20,7 @@ ADR (Architecture Decision Record, yaitu catatan keputusan arsitektur beserta al
 
 | Faktor | Keterangan |
 |---|---|
-| Waktu | Sekitar empat minggu (P13 sampai P16) untuk membangun MVP sampai siap UAT |
+| Waktu | Sekitar empat minggu (P13 sampai P16) untuk membangun MVP sampai siap diuji (black box testing dan SUS) |
 | Sumber daya | Satu orang penanggung jawab kode dan basis data (Programmer + Database) |
 | Prinsip arsitektur | Aplikasi modular, aturan bisnis tidak diulang di banyak tempat, akses berbasis peran, data transaksi konsisten |
 | Syarat Gate 2 | Demo langsung dua fitur Must have dari basis data nyata; versi awal ter-deploy ke staging |
@@ -65,7 +65,7 @@ ADR (Architecture Decision Record, yaitu catatan keputusan arsitektur beserta al
 | Positif | Gateway pembayaran dapat diganti tanpa mengubah alur pesanan karena kontrak webhook sudah dipisahkan |
 | Negatif | Aplikasi berupa satu aplikasi monolit modular; penskalaan per modul belum dimungkinkan |
 | Negatif | Integrasi EduManage dan SSO belum dikerjakan dan masuk roadmap |
-| Risiko | Paket gratis Railway memiliki batas pemakaian; perlu dipantau menjelang UAT P15 dan demo P16 |
+| Risiko | Paket gratis Railway memiliki batas pemakaian; perlu dipantau menjelang pengujian P15 dan demo P16 |
 
 ## 6. Keterkaitan dengan prinsip arsitektur dan kebutuhan non-fungsional
 

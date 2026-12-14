@@ -53,7 +53,7 @@ Nilai status diambil dari enum di `app/Enums`. Bila enum bertambah, constraint d
 |---|---|---|
 | `v_laporan_transaksi_harian` | Per tanggal pembayaran: jumlah pembayaran berhasil, total nominal, dan komisi yang ditetapkan saat pesanan dibayar | Ringkasan admin dan KPI 2 (pesanan dibayar) |
 | `v_rating_tutor` | Per tutor: rata-rata rating dan jumlah ulasan yang ditampilkan | Pencarian tutor dan laporan mutu tutor |
-| `v_tingkat_keberhasilan_pembayaran` | Jumlah percobaan, jumlah berhasil, dan persentase keberhasilan pembayaran | KPI 3 (target minimal 90% pada UAT) |
+| `v_tingkat_keberhasilan_pembayaran` | Jumlah percobaan, jumlah berhasil, dan persentase keberhasilan pembayaran | KPI 3 (target minimal 90% pada periode pengujian) |
 
 Catatan komisi: halaman Ringkasan admin mengakui pendapatan komisi per sesi pada bulan sesi dikonfirmasi. View `v_laporan_transaksi_harian` mencatat komisi pada tanggal pembayaran, sebesar nominal yang ditetapkan saat pesanan dibayar. Karena itu angka komisi per bulan pada view dapat berbeda dari Ringkasan, tetapi totalnya sama setelah seluruh sesi pesanan dikonfirmasi. Jumlah dan total transaksi pada view sama persis dengan Ringkasan.
 
@@ -64,7 +64,7 @@ Catatan komisi: halaman Ringkasan admin mengakui pendapatan komisi per sesi pada
 | Validasi hanya di aplikasi | Data dari seeder, perintah Artisan, atau perubahan manual tidak ikut diperiksa |
 | Kolom `ENUM` MySQL untuk status | Mengubah daftar nilai memerlukan `ALTER COLUMN` yang mengunci tabel; CHECK lebih mudah diganti |
 | Trigger basis data untuk semua aturan | Aturan bisnis menjadi tersebar di dua tempat dan sulit diuji; bertentangan dengan prinsip aturan bisnis tidak diulang |
-| Laporan dihitung ulang di aplikasi saja | Tetap dipakai oleh aplikasi, tetapi view memudahkan pemeriksaan langsung di basis data saat UAT dan audit |
+| Laporan dihitung ulang di aplikasi saja | Tetap dipakai oleh aplikasi, tetapi view memudahkan pemeriksaan langsung di basis data saat pengujian dan audit |
 
 ## 6. Konsekuensi
 

@@ -10,7 +10,9 @@ Folder ini berisi arsitektur data **EduLink Tutor** (fase **Data Architecture, P
 | 3 |  Script SQL (DDL) |  Struktur basis data hasil mysqldump --no-data, tanpa isi data |  
 | 4 |  Normalisasi |  Bagian [Normalisasi sampai 3NF](#normalisasi-sampai-3nf "#normalisasi-sampai-3nf") di bawah |  
 | 5 |  Migrasi |  Bagian [Daftar migrasi](#daftar-migrasi "#daftar-migrasi") di bawah |  
-| 6 |  Backup dan restore |  Script backup, script restore ke basis data baru, dan hasil ujinya |  
+| 6 |  Backup dan restore |  Script backup, script restore ke basis data baru, dan hasil ujinya (termasuk uji ulang skema v1.0) |  
+| 7 |  [Matriks CRUD](matriks-crud.md) |  Proses yang membuat, membaca, mengubah, dan menghapus setiap tabel inti |  
+| 8 |  [Rencana migrasi data](rencana-migrasi-data.md) |  Pemetaan data lama mitra, tahapan migrasi, dan anonimisasi |  
   
 ## **Ringkasan basis data**  
   
@@ -19,7 +21,8 @@ Folder ini berisi arsitektur data **EduLink Tutor** (fase **Data Architecture, P
 | **Ukuran** |  **Jumlah** |  
 | Tabel |  31 (15 dari ERD laporan, 10 tambahan aplikasi termasuk kode_promo dari CR-001, 6 bawaan Laravel) |  
 | View laporan |  3 (v_laporan_transaksi_harian, v_rating_tutor, v_tingkat_keberhasilan_pembayaran) |  
-| Check constraint |  12 (8 aturan data inti dan 4 aturan kode promo; dipasang di MySQL/MariaDB) |  
+| Check constraint |  12 aturan bisnis (8 aturan data inti dan 4 aturan kode promo), ditambah 3 validasi JSON; total 15 pada `schema.sql` v1.0 |  
+| Foreign key |  31 |  
 | Migration |  29 |  
   
 Kamus data pada notulensi P13 memuat 12 tabel rancangan MVP. Selama implementasi, tabel berkembang untuk kebutuhan seperti riwayat status pesanan, sesi pembelajaran, jadwal ulang, pengembalian dana, dan pencairan dana. Setiap kolom pada kamus data diberi tanda **ERD** (berasal dari ERD laporan) atau **tambahan** (ditambahkan untuk kebutuhan aplikasi) beserta alasannya.  

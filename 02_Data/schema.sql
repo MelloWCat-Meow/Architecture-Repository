@@ -1,9 +1,4 @@
 /*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19-11.4.13-MariaDB, for Linux (x86_64)
---
--- Host: localhost    Database: edulink
--- ------------------------------------------------------
--- Server version	11.4.13-MariaDB
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -14,12 +9,7 @@
 /*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */;
-
---
--- Table structure for table `akun_pengguna`
---
-
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
 DROP TABLE IF EXISTS `akun_pengguna`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -42,11 +32,6 @@ CREATE TABLE `akun_pengguna` (
   UNIQUE KEY `akun_pengguna_kontak_unique` (`kontak`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `cache`
---
-
 DROP TABLE IF EXISTS `cache`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -58,11 +43,6 @@ CREATE TABLE `cache` (
   KEY `cache_expiration_index` (`expiration`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `cache_locks`
---
-
 DROP TABLE IF EXISTS `cache_locks`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -74,11 +54,6 @@ CREATE TABLE `cache_locks` (
   KEY `cache_locks_expiration_index` (`expiration`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `dokumen_verifikasi`
---
-
 DROP TABLE IF EXISTS `dokumen_verifikasi`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -98,11 +73,6 @@ CREATE TABLE `dokumen_verifikasi` (
   CONSTRAINT `dokumen_verifikasi_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `failed_jobs`
---
-
 DROP TABLE IF EXISTS `failed_jobs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -119,11 +89,6 @@ CREATE TABLE `failed_jobs` (
   KEY `failed_jobs_connection_queue_failed_at_index` (`connection`,`queue`,`failed_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `jadwal_ketersediaan`
---
-
 DROP TABLE IF EXISTS `jadwal_ketersediaan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -137,14 +102,10 @@ CREATE TABLE `jadwal_ketersediaan` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id_jadwal`),
   UNIQUE KEY `jadwal_ketersediaan_id_tutor_hari_jam_unique` (`id_tutor`,`hari`,`jam`),
-  CONSTRAINT `jadwal_ketersediaan_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `jadwal_ketersediaan_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `chk_jadwal_status` CHECK (`status` in ('tersedia','ditahan','terisi','nonaktif'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `job_batches`
---
-
 DROP TABLE IF EXISTS `job_batches`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -162,11 +123,6 @@ CREATE TABLE `job_batches` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `jobs`
---
-
 DROP TABLE IF EXISTS `jobs`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -182,11 +138,6 @@ CREATE TABLE `jobs` (
   KEY `jobs_queue_index` (`queue`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `keluhan`
---
-
 DROP TABLE IF EXISTS `keluhan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -211,11 +162,26 @@ CREATE TABLE `keluhan` (
   CONSTRAINT `keluhan_id_sesi_foreign` FOREIGN KEY (`id_sesi`) REFERENCES `sesi_pembelajaran` (`id_sesi`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `komisi_biaya_layanan`
---
-
+DROP TABLE IF EXISTS `kode_promo`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `kode_promo` (
+  `id_promo` varchar(10) NOT NULL,
+  `kode` varchar(20) NOT NULL,
+  `persentase` decimal(5,2) NOT NULL,
+  `kuota` int(10) unsigned DEFAULT NULL,
+  `berlaku_dari` date NOT NULL,
+  `berlaku_sampai` date NOT NULL,
+  `aktif` tinyint(1) NOT NULL DEFAULT 1,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id_promo`),
+  UNIQUE KEY `kode_promo_kode_unique` (`kode`),
+  CONSTRAINT `chk_promo_persentase` CHECK (`persentase` between 1 and 100),
+  CONSTRAINT `chk_promo_kuota` CHECK (`kuota` is null or `kuota` >= 0),
+  CONSTRAINT `chk_promo_masa` CHECK (`berlaku_sampai` >= `berlaku_dari`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `komisi_biaya_layanan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -228,14 +194,10 @@ CREATE TABLE `komisi_biaya_layanan` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id_komisi`),
   UNIQUE KEY `komisi_biaya_layanan_id_pesanan_unique` (`id_pesanan`),
-  CONSTRAINT `komisi_biaya_layanan_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON UPDATE CASCADE
+  CONSTRAINT `komisi_biaya_layanan_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON UPDATE CASCADE,
+  CONSTRAINT `chk_komisi_angka` CHECK (`persentase` between 0 and 100 and `nominal` >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `mata_pelajaran`
---
-
 DROP TABLE IF EXISTS `mata_pelajaran`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -247,11 +209,6 @@ CREATE TABLE `mata_pelajaran` (
   UNIQUE KEY `mata_pelajaran_nama_jenjang_unique` (`nama`,`jenjang`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `migrations`
---
-
 DROP TABLE IF EXISTS `migrations`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -262,11 +219,6 @@ CREATE TABLE `migrations` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `notifications`
---
-
 DROP TABLE IF EXISTS `notifications`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -283,11 +235,6 @@ CREATE TABLE `notifications` (
   KEY `notifications_notifiable_type_notifiable_id_index` (`notifiable_type`,`notifiable_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `password_reset_tokens`
---
-
 DROP TABLE IF EXISTS `password_reset_tokens`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -298,11 +245,6 @@ CREATE TABLE `password_reset_tokens` (
   PRIMARY KEY (`kontak`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `pembayaran`
---
-
 DROP TABLE IF EXISTS `pembayaran`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -319,14 +261,11 @@ CREATE TABLE `pembayaran` (
   KEY `pembayaran_id_pesanan_foreign` (`id_pesanan`),
   KEY `pembayaran_status_index` (`status`),
   KEY `pembayaran_diproses_pada_index` (`diproses_pada`),
-  CONSTRAINT `pembayaran_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON UPDATE CASCADE
+  CONSTRAINT `pembayaran_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON UPDATE CASCADE,
+  CONSTRAINT `chk_pembayaran_status` CHECK (`status` in ('pending','berhasil','gagal')),
+  CONSTRAINT `chk_pembayaran_jumlah` CHECK (`jumlah` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `pencairan_dana_tutor`
---
-
 DROP TABLE IF EXISTS `pencairan_dana_tutor`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -344,11 +283,6 @@ CREATE TABLE `pencairan_dana_tutor` (
   CONSTRAINT `pencairan_dana_tutor_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `pengaturan`
---
-
 DROP TABLE IF EXISTS `pengaturan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -360,11 +294,6 @@ CREATE TABLE `pengaturan` (
   PRIMARY KEY (`kunci`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `pengembalian_dana`
---
-
 DROP TABLE IF EXISTS `pengembalian_dana`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -386,11 +315,6 @@ CREATE TABLE `pengembalian_dana` (
   CONSTRAINT `pengembalian_dana_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `permintaan_jadwal_ulang`
---
-
 DROP TABLE IF EXISTS `permintaan_jadwal_ulang`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -414,11 +338,6 @@ CREATE TABLE `permintaan_jadwal_ulang` (
   CONSTRAINT `permintaan_jadwal_ulang_id_sesi_foreign` FOREIGN KEY (`id_sesi`) REFERENCES `sesi_pembelajaran` (`id_sesi`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `pesanan`
---
-
 DROP TABLE IF EXISTS `pesanan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -435,6 +354,8 @@ CREATE TABLE `pesanan` (
   `jumlah_pertemuan` tinyint(3) unsigned NOT NULL,
   `tarif_per_jam` decimal(12,2) NOT NULL,
   `total_biaya` decimal(12,2) NOT NULL,
+  `id_promo` varchar(10) DEFAULT NULL,
+  `potongan` decimal(12,2) NOT NULL DEFAULT 0.00,
   `ditahan_hingga` datetime DEFAULT NULL,
   `tautan_meeting` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -446,17 +367,17 @@ CREATE TABLE `pesanan` (
   KEY `pesanan_id_jadwal_foreign` (`id_jadwal`),
   KEY `pesanan_status_index` (`status`),
   KEY `pesanan_ditahan_hingga_index` (`ditahan_hingga`),
+  KEY `pesanan_id_promo_foreign` (`id_promo`),
   CONSTRAINT `pesanan_id_jadwal_foreign` FOREIGN KEY (`id_jadwal`) REFERENCES `jadwal_ketersediaan` (`id_jadwal`) ON UPDATE CASCADE,
+  CONSTRAINT `pesanan_id_promo_foreign` FOREIGN KEY (`id_promo`) REFERENCES `kode_promo` (`id_promo`) ON UPDATE CASCADE,
   CONSTRAINT `pesanan_id_siswa_foreign` FOREIGN KEY (`id_siswa`) REFERENCES `siswa` (`id_siswa`) ON UPDATE CASCADE,
   CONSTRAINT `pesanan_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON UPDATE CASCADE,
-  CONSTRAINT `pesanan_kode_mapel_foreign` FOREIGN KEY (`kode_mapel`) REFERENCES `mata_pelajaran` (`kode_mapel`) ON UPDATE CASCADE
+  CONSTRAINT `pesanan_kode_mapel_foreign` FOREIGN KEY (`kode_mapel`) REFERENCES `mata_pelajaran` (`kode_mapel`) ON UPDATE CASCADE,
+  CONSTRAINT `chk_pesanan_status` CHECK (`status` in ('menunggu_konfirmasi_tutor','ditolak','menunggu_pembayaran','dibayar','selesai','batal')),
+  CONSTRAINT `chk_pesanan_angka` CHECK (`durasi` > 0 and `jumlah_pertemuan` > 0 and `tarif_per_jam` > 0 and `total_biaya` > 0),
+  CONSTRAINT `chk_pesanan_potongan` CHECK (`potongan` >= 0 and `potongan` <= `total_biaya`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `profil_tutor`
---
-
 DROP TABLE IF EXISTS `profil_tutor`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -476,14 +397,10 @@ CREATE TABLE `profil_tutor` (
   PRIMARY KEY (`id_profil`),
   UNIQUE KEY `profil_tutor_id_tutor_unique` (`id_tutor`),
   KEY `profil_tutor_lokasi_index` (`lokasi`),
-  CONSTRAINT `profil_tutor_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON DELETE CASCADE ON UPDATE CASCADE
+  CONSTRAINT `profil_tutor_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `chk_profil_tarif` CHECK (`tarif` is null or `tarif` > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `rating_ulasan`
---
-
 DROP TABLE IF EXISTS `rating_ulasan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -498,14 +415,10 @@ CREATE TABLE `rating_ulasan` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id_ulasan`),
   UNIQUE KEY `rating_ulasan_id_pesanan_unique` (`id_pesanan`),
-  CONSTRAINT `rating_ulasan_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON UPDATE CASCADE
+  CONSTRAINT `rating_ulasan_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON UPDATE CASCADE,
+  CONSTRAINT `chk_rating_nilai` CHECK (`nilai` between 1 and 5)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `riwayat_status_akun`
---
-
 DROP TABLE IF EXISTS `riwayat_status_akun`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -523,11 +436,6 @@ CREATE TABLE `riwayat_status_akun` (
   CONSTRAINT `riwayat_status_akun_oleh_foreign` FOREIGN KEY (`oleh`) REFERENCES `akun_pengguna` (`id_akun`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `riwayat_status_pesanan`
---
-
 DROP TABLE IF EXISTS `riwayat_status_pesanan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -545,11 +453,6 @@ CREATE TABLE `riwayat_status_pesanan` (
   CONSTRAINT `riwayat_status_pesanan_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=81 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `riwayat_verifikasi_tutor`
---
-
 DROP TABLE IF EXISTS `riwayat_verifikasi_tutor`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -568,11 +471,6 @@ CREATE TABLE `riwayat_verifikasi_tutor` (
   CONSTRAINT `riwayat_verifikasi_tutor_id_tutor_foreign` FOREIGN KEY (`id_tutor`) REFERENCES `tutor` (`id_tutor`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `sesi_pembelajaran`
---
-
 DROP TABLE IF EXISTS `sesi_pembelajaran`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -602,11 +500,6 @@ CREATE TABLE `sesi_pembelajaran` (
   CONSTRAINT `sesi_pembelajaran_id_pesanan_foreign` FOREIGN KEY (`id_pesanan`) REFERENCES `pesanan` (`id_pesanan`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `sessions`
---
-
 DROP TABLE IF EXISTS `sessions`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -622,11 +515,6 @@ CREATE TABLE `sessions` (
   KEY `sessions_last_activity_index` (`last_activity`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `siswa`
---
-
 DROP TABLE IF EXISTS `siswa`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -643,11 +531,6 @@ CREATE TABLE `siswa` (
   CONSTRAINT `siswa_id_akun_foreign` FOREIGN KEY (`id_akun`) REFERENCES `akun_pengguna` (`id_akun`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `tutor`
---
-
 DROP TABLE IF EXISTS `tutor`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -673,11 +556,6 @@ CREATE TABLE `tutor` (
   CONSTRAINT `tutor_id_akun_foreign` FOREIGN KEY (`id_akun`) REFERENCES `akun_pengguna` (`id_akun`) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Table structure for table `tutor_mata_pelajaran`
---
-
 DROP TABLE IF EXISTS `tutor_mata_pelajaran`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -690,6 +568,77 @@ CREATE TABLE `tutor_mata_pelajaran` (
   CONSTRAINT `tutor_mata_pelajaran_kode_mapel_foreign` FOREIGN KEY (`kode_mapel`) REFERENCES `mata_pelajaran` (`kode_mapel`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+DROP TABLE IF EXISTS `v_laporan_transaksi_harian`;
+/*!50001 DROP VIEW IF EXISTS `v_laporan_transaksi_harian`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `v_laporan_transaksi_harian` AS SELECT
+ 1 AS `tanggal`,
+  1 AS `jumlah_pembayaran`,
+  1 AS `total_pembayaran`,
+  1 AS `total_komisi`,
+  1 AS `total_potongan` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `v_rating_tutor`;
+/*!50001 DROP VIEW IF EXISTS `v_rating_tutor`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `v_rating_tutor` AS SELECT
+ 1 AS `id_tutor`,
+  1 AS `nama`,
+  1 AS `rata_rating`,
+  1 AS `jumlah_ulasan` */;
+SET character_set_client = @saved_cs_client;
+DROP TABLE IF EXISTS `v_tingkat_keberhasilan_pembayaran`;
+/*!50001 DROP VIEW IF EXISTS `v_tingkat_keberhasilan_pembayaran`*/;
+SET @saved_cs_client     = @@character_set_client;
+SET character_set_client = utf8mb4;
+/*!50001 CREATE VIEW `v_tingkat_keberhasilan_pembayaran` AS SELECT
+ 1 AS `total_percobaan`,
+  1 AS `jumlah_berhasil`,
+  1 AS `jumlah_gagal`,
+  1 AS `jumlah_pending`,
+  1 AS `persen_berhasil` */;
+SET character_set_client = @saved_cs_client;
+/*!50001 DROP VIEW IF EXISTS `v_laporan_transaksi_harian`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = latin1 */;
+/*!50001 SET character_set_results     = latin1 */;
+/*!50001 SET collation_connection      = latin1_swedish_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `v_laporan_transaksi_harian` AS select cast(`b`.`diproses_pada` as date) AS `tanggal`,count(0) AS `jumlah_pembayaran`,sum(`b`.`jumlah`) AS `total_pembayaran`,coalesce(sum(`k`.`nominal`),0) AS `total_komisi`,coalesce(sum(`p`.`potongan`),0) AS `total_potongan` from ((`pembayaran` `b` join `pesanan` `p` on(`p`.`id_pesanan` = `b`.`id_pesanan`)) left join `komisi_biaya_layanan` `k` on(`k`.`id_pesanan` = `b`.`id_pesanan`)) where `b`.`status` = 'berhasil' and `b`.`diproses_pada` is not null group by cast(`b`.`diproses_pada` as date) */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `v_rating_tutor`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = latin1 */;
+/*!50001 SET character_set_results     = latin1 */;
+/*!50001 SET collation_connection      = latin1_swedish_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `v_rating_tutor` AS select `t`.`id_tutor` AS `id_tutor`,`t`.`nama` AS `nama`,avg(`u`.`nilai`) AS `rata_rating`,count(`u`.`id_ulasan`) AS `jumlah_ulasan` from (`tutor` `t` left join (select `p`.`id_tutor` AS `id_tutor`,`r`.`id_ulasan` AS `id_ulasan`,`r`.`nilai` AS `nilai` from (`rating_ulasan` `r` join `pesanan` `p` on(`p`.`id_pesanan` = `r`.`id_pesanan`)) where `r`.`ditampilkan` = 1) `u` on(`u`.`id_tutor` = `t`.`id_tutor`)) group by `t`.`id_tutor`,`t`.`nama` */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
+/*!50001 DROP VIEW IF EXISTS `v_tingkat_keberhasilan_pembayaran`*/;
+/*!50001 SET @saved_cs_client          = @@character_set_client */;
+/*!50001 SET @saved_cs_results         = @@character_set_results */;
+/*!50001 SET @saved_col_connection     = @@collation_connection */;
+/*!50001 SET character_set_client      = latin1 */;
+/*!50001 SET character_set_results     = latin1 */;
+/*!50001 SET collation_connection      = latin1_swedish_ci */;
+/*!50001 CREATE ALGORITHM=UNDEFINED */
+/*!50013 SQL SECURITY DEFINER */
+/*!50001 VIEW `v_tingkat_keberhasilan_pembayaran` AS select count(0) AS `total_percobaan`,coalesce(sum(case when `pembayaran`.`status` = 'berhasil' then 1 else 0 end),0) AS `jumlah_berhasil`,coalesce(sum(case when `pembayaran`.`status` = 'gagal' then 1 else 0 end),0) AS `jumlah_gagal`,coalesce(sum(case when `pembayaran`.`status` = 'pending' then 1 else 0 end),0) AS `jumlah_pending`,case when count(0) = 0 then NULL else round(100.0 * sum(case when `pembayaran`.`status` = 'berhasil' then 1 else 0 end) / count(0),2) end AS `persen_berhasil` from `pembayaran` */;
+/*!50001 SET character_set_client      = @saved_cs_client */;
+/*!50001 SET character_set_results     = @saved_cs_results */;
+/*!50001 SET collation_connection      = @saved_col_connection */;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -698,6 +647,5 @@ CREATE TABLE `tutor_mata_pelajaran` (
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-23 15:10:26

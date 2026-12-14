@@ -92,7 +92,7 @@ Uji penolakan: menjalankan restore dengan tujuan `edulink` ditolak (kode keluar 
 
 1. **Collation basis data tujuan harus `utf8mb4_unicode_ci`.** Memuat dump ke basis data baru dengan collation bawaan server (`utf8mb4_general_ci`) gagal pada pembuatan view `v_rating_tutor` dengan galat *Illegal mix of collations*. `restore.sh` sudah membuat basis data tujuan dengan collation yang benar.
 2. **Definer view.** View dibuat dengan `DEFINER=root@localhost`. Pada server tujuan yang tidak memiliki akun itu, view bisa gagal dibaca. Karena itu `restore.sh` membuang klausa `DEFINER` secara bawaan (`STRIP_DEFINER=1`).
-3. **Jumlah check constraint.** Dump hanya memuat 3 check constraint (`json_valid` pada `profil_tutor.riwayat_pendidikan`, `riwayat_verifikasi_tutor.bagian`, dan `tutor.bagian_perbaikan`). Angka "8" pada ringkasan [README 02_Data](README.md) perlu disesuaikan.
+3. **Jumlah check constraint.** Dump 6 Desember hanya memuat 3 check constraint (`json_valid` pada `profil_tutor.riwayat_pendidikan`, `riwayat_verifikasi_tutor.bagian`, dan `tutor.bagian_perbaikan`) karena saat itu 8 check constraint ADR-002 masih di cabang `dev`. Setelah `dev` digabung ke `main` (PR #23) dan CR-001 dirilis, skema v1.0 memuat 15 check constraint dan uji ulang di bawah membuktikan semuanya ikut terpulihkan.
 4. Kolom `tutor.rekening_nomor` tersimpan terenkripsi di basis data. Backup menyalin isi terenkripsi apa adanya, sehingga pemulihan hanya berguna bila `APP_KEY` aplikasi dicadangkan terpisah. **`APP_KEY` tidak termasuk dalam backup ini.**
 
 ## Batasan
@@ -101,10 +101,27 @@ Uji penolakan: menjalankan restore dengan tujuan `edulink` ditolak (kode keluar 
 - Berkas backup sebaiknya disalin ke penyimpanan di luar server basis data. Script ini hanya menulis ke `BACKUP_DIR`.
 - Waktu pemulihan pada data uji kurang dari 2 detik; waktu pada data produksi akan lebih besar dan perlu diukur ulang.
 
-## Bukti (diisi setelah uji di staging)
+## Uji ulang setelah rilis v1.0 (13 Desember 2026)
+
+Uji diulang terhadap skema rilis v1.0 (commit `874e744`), yaitu [`schema.sql`](schema.sql) terbaru yang memuat tabel `kode_promo` dari CR-001, 8 check constraint ADR-002, 4 check constraint kode promo, dan 3 view laporan. Lingkungan uji: MariaDB 10.11.14. Skrip yang dipakai sama, tanpa perubahan.
+
+| Pemeriksaan | Basis data utama | `edulink_pulih` | Hasil |
+|---|:-:|:-:|:-:|
+| Tabel | 31 | 31 | Sama |
+| View | 3 | 3 | Sama, ketiganya terbaca |
+| Foreign key | 31 | 31 | Sama |
+| Check constraint | 15 (3 JSON, 8 ADR-002, 4 kode promo) | 15 | Sama |
+| Jumlah baris tiap tabel | - | - | Sama untuk seluruh tabel |
+| Lama restore | - | 1 detik | Di bawah RTO 15 menit |
+
+Constraint juga diuji aktif setelah restore: memasukkan kode promo dengan persentase 150 ditolak `chk_promo_persentase`, dan masa berlaku terbalik ditolak `chk_promo_masa`.
+
+![Bukti uji backup dan restore v1.0](assets/bukti-restore-v1.0.png)
+
+## Bukti
 
 | Bukti | Berkas |
 |---|---|
-| Tangkapan layar hasil `backup.sh` di staging | _(lampirkan)_ |
-| Tangkapan layar hasil `restore.sh` ke `edulink_pulih` | _(lampirkan)_ |
-| Tangkapan layar perbandingan jumlah baris | _(lampirkan)_ |
+| Hasil `backup.sh` dan `restore.sh` pada skema v1.0 | [assets/bukti-restore-v1.0.png](assets/bukti-restore-v1.0.png) |
+| Hasil uji restore data demo 6 Desember 2026 | Bagian [Hasil uji](#hasil-uji) di atas |
+| Pemulihan pada staging Railway (simulasi P15) | [04_Technology/07_Simulasi_Pemulihan.md](../04_Technology/07_Simulasi_Pemulihan.md) |
