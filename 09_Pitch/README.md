@@ -2,15 +2,15 @@
 
 Folder ini berisi materi Demo Day P16 **EduLink Tutor**.
 
-> **Status:** Demo Day dijadwalkan pada P16 (15 Desember 2026) dan belum dilaksanakan. Pitch deck dan catatan umpan balik panel diunggah setelah presentasi, lalu Tabel 8.2 laporan akhir diperbarui.
+> **Status:** Demo Day dijadwalkan pada P16 (15 Desember 2026) dan belum dilaksanakan. Slide presentasi sudah tersedia di [Canva](https://canva.link/tj42bl7w5edkd0t). Catatan umpan balik panel ditambahkan setelah presentasi, lalu Tabel 8.2 laporan akhir diperbarui.
 
 > **Penanggung jawab:** CEO / PO (Indah Khoerunisa)
 
 | No | Berkas | Keterangan | Status |
 |:-:|---|---|---|
-| 1 | Pitch deck (maksimal 10 slide, 7 menit) | Diunggah ke folder ini dalam bentuk PDF | Diunggah CEO / PO |
+| 1 | Pitch deck (maksimal 10 slide, 7 menit) | [Slide presentasi Demo Day (Canva)](https://canva.link/tj42bl7w5edkd0t) | Selesai |
 | 2 | Video demo cadangan | Tautan disimpan di bawah | Diunggah Network |
-| 3 | Laporan akhir kelompok | [Laporan_Akhir_EduLink_Tutor.pdf](Laporan_Akhir_EduLink_Tutor.pdf) dan [Google Docs](https://docs.google.com/document/d/1t8Fk-kaKqN-ps9_p74jhU7bV12iisUJEt6I5JqPcRnM/edit?usp=sharing) | Selesai (14 Desember 2026) |
+| 3 | Laporan akhir kelompok | [Laporan_Akhir_EduLink_Tutor.pdf](Laporan_Akhir_EduLink_Tutor.pdf) dan [Google Docs](https://docs.google.com/document/d/1g-nEgY8uknWnwH_kd5c0VmGokB5iusjrjwdN9h-20bQ/edit?usp=sharing) | Selesai (14 Desember 2026) |
 
 ## Susunan pitch deck
 
@@ -29,5 +29,6 @@ Folder ini berisi materi Demo Day P16 **EduLink Tutor**.
 
 ## Tautan
 
+- Slide presentasi: https://canva.link/tj42bl7w5edkd0t
 - Video demo cadangan: diunggah Network sebelum Demo Day
 - Umpan balik panel: dicatat setelah Demo Day
