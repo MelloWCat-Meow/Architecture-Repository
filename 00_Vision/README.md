@@ -7,6 +7,7 @@ Folder ini berisi arah produk **EduLink Tutor**, pihak-pihak yang berkepentingan
 | 1 | [Vision v1.0](01_Vision.md) | Pernyataan visi, masalah, nilai, lingkup MVP, tiga KPI, prioritas MoSCoW, dan konsep solusi | CEO / PO |
 | 2 | [Stakeholder](02_Stakeholder.md) | Katalog 12 stakeholder, Power/Interest Matrix, dan strategi pelibatan | CEO / PO |
 | 3 | [Team Charter](03_Team_Charter.md) | Tujuan tim, susunan peran, cara kerja, jadwal sprint, dan matriks Definition of Done | CEO / PO bersama seluruh tim |
+| 4 | [Statement of Architecture Work](04_Statement_of_Architecture_Work.md) | Sponsor, lingkup, jadwal, kriteria penerimaan, risiko awal, dan persetujuan pekerjaan arsitektur | CEO / PO |
 
 ## Konteks singkat
 
