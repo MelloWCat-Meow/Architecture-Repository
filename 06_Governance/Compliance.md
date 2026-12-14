@@ -49,9 +49,9 @@ Ringkasan: 5 prinsip **Sesuai**, 4 **Sesuai sebagian**, 1 **Belum** (P2, sesuai 
 | Keputusan | Yang diperiksa | Hasil | Status | Tindak lanjut |
 |---|---|---|---|---|
 | ADR-001 Tech Stack | Laravel 13, PHP 8.4, Blade, Tailwind CSS 4, MySQL/MariaDB, Railway, gateway pembayaran tiruan dengan webhook HMAC | Sesuai dengan repositori dan deploy staging | Sesuai | – |
-| ADR-002 Aturan Data di Basis Data | Primary key, foreign key, unique, indeks, 3 view laporan | Ada di basis data staging (30 foreign key, 3 view) | Sesuai | – |
-| ADR-002 Aturan Data di Basis Data | 8 check constraint aturan bisnis (rating, status, nominal, persentase komisi) | Sudah digabung ke cabang `dev` (pull request #14), tetapi belum ke `main`; basis data staging baru memuat 3 check constraint validasi JSON | Sesuai sebagian | Gabung `dev` ke `main` sebelum rilis v1.0, lalu ulangi uji restore |
-| Aturan cabang dan review | Perubahan masuk melalui pull request yang direview | Pull request #14–#18 tercatat di repositori | Sesuai | Feature freeze sejak akhir P15 |
+| ADR-002 Aturan Data di Basis Data | Primary key, foreign key, unique, indeks, 3 view laporan | Ada di skema v1.0 (31 foreign key, 3 view) | Sesuai | – |
+| ADR-002 Aturan Data di Basis Data | 8 check constraint aturan bisnis (rating, status, nominal, persentase komisi) | Digabung ke `main` melalui pull request #23 dan dirilis pada v1.0 (7 Desember 2026); skema v1.0 memuat 15 check constraint dan terbukti ikut terpulihkan saat restore | Sesuai | – |
+| Aturan cabang dan review | Perubahan masuk melalui pull request yang direview | Pull request #14–#23 tercatat di repositori | Sesuai | Feature freeze sejak akhir P15 |
 
 ## 4. Kepatuhan terhadap peraturan
 
@@ -76,7 +76,7 @@ Penyimpangan (*dispensation*) adalah perbedaan antara MVP dan arsitektur target 
 | D3 | Login terpusat dengan SSO (OAuth 2.0/OIDC) | Login aplikasi dengan hak akses per peran | SSO bergantung pada Identity Provider fase 2 | Fase 2 (TA2) | CEO / PO |
 | D4 | Payment gateway berizin | Gateway tiruan dengan webhook HMAC | Akun merchant belum tersedia | Fase 3 (TA4) | CEO / PO |
 | D5 | Lingkungan Development, Staging, Production terpisah di cloud dengan VPN | Lokal dan staging Railway | Biaya dan lingkup MVP | Fase 3 (TA4) | CEO / PO dan Network |
-| D6 | Check constraint ADR-002 aktif di semua lingkungan | Baru di cabang `dev` | Menunggu penggabungan sebelum rilis v1.0 | Rilis v1.0 (P16) | Programmer + Database |
+| D6 | Check constraint ADR-002 aktif di semua lingkungan | Ditutup pada rilis v1.0 (pull request #23) | – | Selesai 7 Desember 2026 | Programmer + Database |
 
 ## 6. Checklist tinjauan kepatuhan setiap rilis
 
