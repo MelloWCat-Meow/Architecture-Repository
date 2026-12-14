@@ -16,11 +16,13 @@ Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru 
 
 ## 1. Ringkasan CR
 
+> **Catatan tentang Kartu Kejutan.** Pada P14 tidak ada sesi pembagian Kartu Kejutan di kelas. Agar proses pengendalian perubahan tetap bisa dipraktikkan dan log CR tetap terisi, tim membuat sendiri skenario kejutan dari sudut pandang mitra (Divisi Pemasaran) berdasarkan studi kasus PT EduLink. Skenario itu diproses seperti CR biasa: dicatat, dianalisis dampaknya, diputuskan CEO, lalu dikomunikasikan. CR-002 dan CR-003 dibuat dengan cara yang sama pada P15.
+
 | No | Diterima | Permintaan singkat | Peminta | Keputusan | Status |
 |:-:|---|---|---|---|---|
-| CR-001 | P14 (Kartu Kejutan Pasar) | Kode promo diskon 10% untuk orang tua siswa bimbel yang mencoba les privat pertama kali | Kepala Divisi Pemasaran dan Layanan Pelanggan | Diterima untuk MVP v1.0 (semula ditunda ke fase 3) | Selesai (rilis v1.0, 7 Desember 2026) |
-| CR-002 | P15 | Notifikasi pesanan baru ke tutor melalui WhatsApp | Kepala Divisi Operasional dan Administrasi | Ditunda ke roadmap fase 3 | Selesai (tercatat di roadmap) |
-| CR-003 | P15 | Orang tua boleh membayar tunai langsung kepada tutor | Kepala Divisi Operasional dan Administrasi | Ditolak | Selesai |
+| CR-001 | P14, 29 November 2026 (Kartu Kejutan buatan tim) | Kode promo diskon 10% untuk orang tua siswa bimbel yang mencoba les privat pertama kali | Kepala Divisi Pemasaran dan Layanan Pelanggan | Diterima untuk MVP v1.0 (semula ditunda ke fase 3) | Selesai (rilis v1.0, 7 Desember 2026) |
+| CR-002 | P15, 6 Desember 2026 | Notifikasi pesanan baru ke tutor melalui WhatsApp | Kepala Divisi Operasional dan Administrasi | Ditunda ke roadmap fase 3 | Selesai (tercatat di roadmap) |
+| CR-003 | P15, 6 Desember 2026 | Orang tua boleh membayar tunai langsung kepada tutor | Kepala Divisi Operasional dan Administrasi | Ditolak | Selesai |
 
 ---
 
@@ -33,7 +35,7 @@ Change Request (CR, yaitu permintaan perubahan) mencatat setiap permintaan baru 
 | Permintaan mitra (apa adanya) | "Orang tua siswa bimbel kami perlu alasan untuk mencoba les privat. Mohon sediakan kode promo diskon 10% untuk pesanan pertama mereka, dan kodenya bisa kami bagikan saat pembagian rapor." |
 | Peminta | Kepala Divisi Pemasaran dan Layanan Pelanggan |
 | Diterima oleh | Indah Khoerunisa (CEO / PO) |
-| Waktu | Briefing P14 |
+| Waktu | Briefing P14, 29 November 2026 |
 
 ### 2.2 Analisis dampak
 
