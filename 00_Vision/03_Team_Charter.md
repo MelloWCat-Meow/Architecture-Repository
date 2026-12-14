@@ -67,7 +67,7 @@ R = Responsible (mengerjakan), A = Accountable (penanggung jawab akhir), C = Con
 | Topologi, deployment, keamanan, TCO (`04_Technology`) | A | I | C | **R** | C |
 | Gap analysis, roadmap (`05_Opportunities`) | **A/R** | C | C | C | I |
 | ADR, log CR, change management (`06_Governance`) | **A/R** | C | C | C | C |
-| UAT, SUS, notulen (`07_Evidence`) | A | R (skenario, SUS) | C | I | **R** |
+| Black box testing, SUS, notulen (`07_Evidence`) | A | R (skenario, SUS) | C | I | **R** |
 | Repo, tag v1.0, changelog, manual (`08_Source`) | A | C | **R** | C | C |
 | Deck final (`09_Pitch`) | **A/R** | R | C | C | C |
 
@@ -96,16 +96,16 @@ Tim menggunakan **Scrum yang disederhanakan**. Scrum adalah kerangka kerja agile
 ```mermaid
 flowchart LR
     P13([P13]) -->|Sprint 1<br>Desain dan fondasi| P14([P14])
-    P14 -->|Sprint 2<br>Fitur Must have dan deploy| P15([P15<br>UAT oleh mitra])
+    P14 -->|Sprint 2<br>Fitur Must have dan deploy| P15([P15<br>Black box testing lalu SUS])
     P15 -->|Sprint 3<br>Perbaikan dan uji ulang| P16([P16<br>Demo akhir dan serah terima])
 ```
 
 | Sprint | Periode | Sasaran | Keluaran yang diperiksa |
 |---|:-:|---|---|
 | **Sprint 1** | P13 sampai P14 | Desain dan fondasi proyek | Vision, MoSCoW, DoD, BPMN, use case, user story, wireframe, ERD, kamus data, topologi; konfirmasi mitra, BMC, prototipe Figma, DDL, data tiruan, proyek lokal dengan login dan peran, README, opsi hosting, deployment diagram |
-| **Sprint 2** | P14 sampai P15 | Fitur Must have dan deploy | Minimal US01 sampai US04 selesai, US05 sampai US07 diselesaikan sebelum UAT; aplikasi dideploy ke Railway; akun uji per peran dan skenario UAT S01 sampai S09 siap |
-| **Sprint 3** | P15 sampai P16 | UAT dan perbaikan | UAT oleh mitra pada P15, perbaikan cacat dan uji ulang, fitur Should have apabila waktu mencukupi |
-| **Penutupan** | P16 | Demo akhir dan serah terima | Demo aplikasi di Railway, persetujuan hasil UAT, laporan akhir dan Architecture Repository lengkap (dikumpulkan H-1 sebelum P16) |
+| **Sprint 2** | P14 sampai P15 | Fitur Must have dan deploy | Minimal US01 sampai US04 selesai, US05 sampai US07 diselesaikan sebelum pengujian; aplikasi dideploy ke Railway; akun uji per peran dan skenario uji S01 sampai S09 siap |
+| **Sprint 3** | P15 sampai P16 | Pengujian dan perbaikan | Black box testing oleh QA, lalu kuesioner SUS; perbaikan cacat dan uji ulang, fitur Should have apabila waktu mencukupi |
+| **Penutupan** | P16 | Demo akhir dan serah terima | Demo aplikasi di Railway, persetujuan hasil pengujian, laporan akhir dan Architecture Repository lengkap (dikumpulkan H-1 sebelum P16) |
 
 ## 6. Matriks Definition of Done
 
@@ -137,13 +137,15 @@ Diperiksa saat review pada awal pertemuan berikutnya.
 | DoD-S5 | Dokumentasi diperbarui | README, laporan, dan notulen stand-up memuat hasil sprint | Semua peran | Setiap review |
 | DoD-S6 | Hasil sprint disetujui | Persetujuan CEO / PO dicatat pada notulen review | CEO / PO | Setiap review |
 
-### C. Tingkat rilis (UAT dan penutupan)
+### C. Tingkat rilis (pengujian dan penutupan)
+
+> Catatan: pada tahap awal ini tim tidak melakukan UAT. Pengujian MVP dilakukan dengan black box testing terlebih dahulu, kemudian kuesioner SUS. UAT oleh mitra direncanakan pada gelombang 3 roadmap.
 
 | Kode | Kriteria selesai | Bukti terukur | Penanggung jawab | Waktu periksa |
 |:-:|---|---|---|:-:|
-| DoD-R1 | Seluruh skenario Must have lulus UAT | Lembar hasil UAT S01 sampai S07 berstatus lulus dan disetujui penguji mitra | QA, CEO / PO | P15 |
-| DoD-R2 | Target KPI periode UAT tercapai | 30 tutor valid, 20 pesanan dibayar, minimal 90% pembayaran sandbox berhasil | CEO / PO | P15 |
-| DoD-R3 | Cacat temuan UAT diperbaiki | Jumlah cacat kritis terbuka 0 setelah uji ulang | Programmer + Database, QA | Sebelum P16 |
+| DoD-R1 | Seluruh skenario Must have lulus black box testing | Lembar hasil uji TC-01 sampai TC-18 berstatus lulus dan disetujui QA dan CEO | QA, CEO / PO | P15 |
+| DoD-R2 | Target KPI periode pengujian diukur | 30 tutor valid, 20 pesanan dibayar, minimal 90% pembayaran sandbox berhasil | CEO / PO | P15 |
+| DoD-R3 | Cacat temuan pengujian diperbaiki | Jumlah cacat kritis terbuka 0 setelah uji ulang | Programmer + Database, QA | Sebelum P16 |
 | DoD-R4 | Demo akhir dan laporan diserahkan | Aplikasi dapat diakses di Railway dan laporan akhir lengkap | Semua peran | P16 |
 
 ## 7. Pekerjaan di luar Definition of Done
