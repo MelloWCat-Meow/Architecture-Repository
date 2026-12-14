@@ -10,7 +10,7 @@ Folder ini berisi materi Demo Day P16 **EduLink Tutor**.
 |:-:|---|---|---|
 | 1 | Pitch deck (maksimal 10 slide, 7 menit) | [Slide presentasi Demo Day (Canva)](https://canva.link/tj42bl7w5edkd0t) | Selesai |
 | 2 | Video demo cadangan | Tautan disimpan di bawah | Diunggah Network |
-| 3 | Laporan akhir kelompok | [LaporanAkhir_R001_EduLink Tutor.pdf](LaporanAkhir_R001_EduLink Tutor.pdf) dan [Google Docs](https://docs.google.com/document/d/17yI9AlgZ_6QyUwRvxvyKOrc8z2HTnJ1Y/edit) | Selesai (14 Desember 2026) |
+| 3 | Laporan akhir kelompok | [LaporanAkhir_R001_EduLink_Tutor.pdf](09_Pitch/LaporanAkhir_R001_EduLink_Tutor.pdf) dan [Google Docs](https://docs.google.com/document/d/17yI9AlgZ_6QyUwRvxvyKOrc8z2HTnJ1Y/edit) | Selesai (14 Desember 2026) |
 
 ## Susunan pitch deck
 
